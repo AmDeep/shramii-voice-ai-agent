@@ -1,0 +1,59 @@
+[
+  {
+    "id": "price-1",
+    "appliance": "refrigerator",
+    "problem": "cooling issue",
+    "price_band": "₹500–₹1,500",
+    "currency": "INR",
+    "valid_from": "2026-12-01",
+    "appliance_aliases": [
+      "fridge",
+      "फ्रिज",
+      "फ़्रिज",
+      "रेफ्रिजरेटर"
+    ],
+    "problem_aliases": [
+      "not cooling",
+      "ठंडा नहीं",
+      "कूलिंग की समस्या"
+    ]
+  },
+  {
+    "id": "price-2",
+    "appliance": "washing machine",
+    "problem": "spin/drain issue",
+    "price_band": "₹400–₹1,200",
+    "currency": "INR",
+    "valid_from": "2026-12-01",
+    "appliance_aliases": [
+      "washer",
+      "वॉशिंग मशीन",
+      "वाशिंग मशीन"
+    ],
+    "problem_aliases": [
+      "not draining",
+      "won't drain",
+      "पानी नहीं निकाल",
+      "स्पिन की समस्या",
+      "spin issue",
+      "drain issue"
+    ]
+  },
+  {
+    "id": "price-3",
+    "appliance": "geyser",
+    "problem": "heating issue",
+    "price_band": "₹600–₹1,400",
+    "currency": "INR",
+    "valid_from": "2026-12-01",
+    "appliance_aliases": [
+      "गीजर",
+      "गीज़र"
+    ],
+    "problem_aliases": [
+      "not heating",
+      "गर्म नहीं",
+      "हीटिंग की समस्या"
+    ]
+  }
+]

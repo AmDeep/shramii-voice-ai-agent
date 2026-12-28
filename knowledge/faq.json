@@ -1,0 +1,74 @@
+[
+  {
+    "id": "faq-1",
+    "question": "What appliance repair services do you offer?",
+    "answer": "We offer repair for refrigerators, washing machines, and geysers in the Paschim Bardhaman service area (Durgapur, Asansol, Raniganj, Andal).",
+    "evidence_url": "synthetic://faq/service-areas",
+    "question_aliases": [
+      "कौन से उपकरणों की मरम्मत करते हैं"
+    ],
+    "answer_hi": "हम पश्चिम बर्धमान के दुर्गापुर, आसनसोल, रानीगंज और अंडाल में फ्रिज, वॉशिंग मशीन और गीजर की मरम्मत करते हैं।"
+  },
+  {
+    "id": "faq-2",
+    "question": "How do I book a repair visit?",
+    "answer": "Confirm your appointment by pressing 1 on the simulated call, or reschedule by pressing 3. A technician visits your address landmark at the preferred time.",
+    "evidence_url": "synthetic://faq/booking-process",
+    "question_aliases": [
+      "मरम्मत की बुकिंग कैसे करें",
+      "अपॉइंटमेंट कैसे बुक करें"
+    ],
+    "answer_hi": "सिम्युलेटेड कॉल में अपॉइंटमेंट की पुष्टि के लिए 1 और समय बदलने के लिए 3 दबाएँ। तकनीशियन पसंदीदा समय पर बताए गए लैंडमार्क पर आएगा।"
+  },
+  {
+    "id": "faq-3",
+    "question": "What should I do if my appliance smells like burning?",
+    "answer": "Switch off the appliance at the mains immediately, stop using it, and request an urgent technician visit. Do not open or repair it yourself.",
+    "evidence_url": "synthetic://faq/safety-burning-smell"
+  },
+  {
+    "id": "faq-4",
+    "question": "Can I cancel or reschedule my visit?",
+    "answer": "Yes. Press 2 to cancel or 3 to reschedule during the simulated call. Cancellation frees the slot for eligible waitlisted customers.",
+    "evidence_url": "synthetic://faq/cancel-reschedule",
+    "question_aliases": [
+      "अपॉइंटमेंट कैसे रद्द करें",
+      "समय कैसे बदलें"
+    ],
+    "answer_hi": "सिम्युलेटेड कॉल में रद्द करने के लिए 2 और समय बदलने के लिए 3 दबाएँ। खाली समय योग्य प्रतीक्षा सूची ग्राहकों को दिया जा सकता है।"
+  },
+  {
+    "id": "faq-5",
+    "question": "How can I stop receiving calls?",
+    "answer": "Say \"do not call me again\" and your opt-out is recorded. No further simulated contact will be made.",
+    "evidence_url": "synthetic://faq/opt-out",
+    "question_aliases": [
+      "कॉल आना कैसे बंद करें"
+    ],
+    "answer_hi": "कहें कि दोबारा कॉल न करें। आपका अनुरोध दर्ज होने के बाद कोई सिम्युलेटेड कॉल नहीं की जाएगी।"
+  },
+  {
+    "id": "faq-6",
+    "question": "What are your service hours?",
+    "answer": "Our service window is 08:00 to 20:00 Asia/Kolkata, every day of the week, across the Paschim Bardhaman service area (Durgapur, Asansol, Raniganj, Andal). Bookings are confirmed for tomorrow within this window.",
+    "evidence_url": "synthetic://faq/service-hours",
+    "question_aliases": [
+      "सेवा समय क्या है",
+      "सेवा का समय",
+      "service timings",
+      "service समय",
+      "working hours"
+    ],
+    "answer_hi": "सेवा का समय रोज़ 08:00 से 20:00 Asia/Kolkata है। इसी समय सीमा में अगले दिन की बुकिंग की पुष्टि होती है।"
+  },
+  {
+    "id": "faq-7",
+    "question": "How do I escalate an issue or speak to a human coordinator?",
+    "answer": "Ask for a human coordinator during the simulated call, or say \"transfer me\". Burning smell or gas smell is always escalated to a human immediately with safety guidance only — no repair advice.",
+    "evidence_url": "synthetic://faq/escalation",
+    "question_aliases": [
+      "मानव समन्वयक से कैसे बात करें"
+    ],
+    "answer_hi": "सिम्युलेटेड कॉल के दौरान मानव समन्वयक से बात करने के लिए कहें।"
+  }
+]
