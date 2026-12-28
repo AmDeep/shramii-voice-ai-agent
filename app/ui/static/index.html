@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Shramii | AI Service Assistant</title>
+  <link rel="stylesheet" href="/demo/assets/demo.css">
+  <script src="/demo/assets/voice.js" defer></script>
+  <script src="/demo/assets/demo.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="/" aria-label="Shramii home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Shramii</a>
+      <span class="product">AI Service Assistant</span>
+      <div class="top-actions"><span class="mode"><i></i> Demo mode</span><button type="button" id="reset" class="reset">Reset Demo</button></div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div><h1>Service desk</h1><p>Book a home appliance repair or explore the agent’s decisions.</p></div>
+      <span class="context">Offline simulation <span aria-hidden="true">/</span> Synthetic data</span>
+    </div>
+    <div class="workspace">
+      <section class="panel conversation" aria-labelledby="conversation-title">
+        <header class="panel-head"><div class="agent-mark" aria-hidden="true">S</div><div><h2 id="conversation-title">Customer conversation</h2><p>English and Hindi</p></div></header>
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Conversation messages">
+          <div id="empty-message" class="empty-conversation">
+            <h3>What needs repairing?</h3>
+            <p>Share the problem, a mock landmark, and your preferred visit time, or ask about a service.</p>
+          </div>
+        </div>
+        <div class="composer">
+          <div class="examples" aria-label="Example messages">
+            <button type="button" data-example="My refrigerator is not cooling near Durgapur Market. Tomorrow at 10 AM.">Try a repair request</button>
+            <button type="button" lang="hi" data-example="मेरा फ्रिज ठंडा नहीं कर रहा। मैं दुर्गापुर मार्केट के पास रहता हूं। कल सुबह 10 बजे सुविधाजनक है।">हिंदी में पूछें</button>
+            <button type="button" data-example="What are your service hours?">Ask service hours</button>
+          </div>
+          <form id="compose">
+            <label class="sr-only" for="message">Customer message</label>
+            <textarea id="message" placeholder="Type a message…" rows="1" maxlength="600" required></textarea>
+            <button type="submit" class="send" id="send">Send <span aria-hidden="true">↑</span></button>
+          </form>
+          <div class="composer-status" id="status" role="status"></div>
+          <details id="voice-panel" class="voice-panel">
+            <summary>Optional voice controls</summary>
+            <p id="voice-notice">Microphone recognition may send audio to your browser’s speech provider. This app does not store audio. Review or edit the transcript above, then press Send.</p>
+            <div class="voice-controls">
+              <label for="voice-language">Microphone language</label>
+              <select id="voice-language"><option value="en-IN">English (India)</option><option value="hi-IN" lang="hi">हिंदी (भारत)</option></select>
+              <button type="button" id="mic-start" aria-describedby="voice-notice" disabled>Start microphone</button>
+              <button type="button" id="mic-stop" disabled>Stop microphone</button>
+            </div>
+            <div class="voice-controls">
+              <label class="voice-read"><input id="voice-auto" type="checkbox"> Read replies aloud</label>
+              <button type="button" id="voice-replay" disabled>Replay reply</button>
+              <button type="button" id="voice-stop" disabled>Stop audio</button>
+              <button type="button" id="voice-mute" aria-pressed="false">Mute audio</button>
+            </div>
+            <p id="voice-status" role="status"></p>
+          </details>
+          <div class="keys" aria-label="Simulated keypad actions">
+            <button type="button" data-action="confirm"><kbd>1</kbd> Confirm</button>
+            <button type="button" data-action="cancel"><kbd>2</kbd> Cancel</button>
+            <button type="button" data-action="reschedule"><kbd>3</kbd> Reschedule</button>
+          </div>
+        </div>
+      </section>
+      <aside class="sidebar" aria-label="Booking and agent details">
+        <section class="panel details" aria-labelledby="details-title">
+          <h2 id="details-title">Booking details</h2>
+          <div id="booking" class="booking-empty">No visit selected</div>
+          <dl class="fields">
+            <div><dt>Appliance &amp; issue</dt><dd id="problem">—</dd></div>
+            <div><dt>Landmark</dt><dd id="landmark">—</dd></div>
+            <div><dt>Preferred time</dt><dd id="preferred">—</dd></div>
+          </dl>
+        </section>
+        <details class="panel disclose" id="activity">
+          <summary>Agent Activity</summary>
+          <div class="disclose-body" id="activity-body"><p>Executed stages and decision details will appear here.</p></div>
+        </details>
+        <div class="trace-links"><h2>Previously recorded traces</h2>
+          <a href="https://smith.langchain.com/public/0fa05d9a-b20f-448b-b34c-e1a51d10dc74/r" target="_blank" rel="noopener noreferrer">Successful booking <span aria-hidden="true">↗</span></a>
+          <a href="https://smith.langchain.com/public/bfb6d289-0537-4a78-844c-a3f438c9b888/r" target="_blank" rel="noopener noreferrer">Urgent handoff <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+    </div>
+    <details class="panel disclose lab" id="lab">
+      <summary>Test Scenarios <span>8 isolated workflow checks</span></summary>
+      <div class="disclose-body">
+        <p>Each case runs the original simulator fixtures and assertions in its own sandbox.</p>
+        <div id="scenarios" class="scenario-grid" aria-label="Run a scenario"></div>
+        <div id="scenario-result" role="status"></div>
+      </div>
+    </details>
+    <footer>Paschim Bardhaman service area <span aria-hidden="true">·</span> Asia/Kolkata</footer>
+  </main>
+</body>
+</html>
