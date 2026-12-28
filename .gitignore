@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[c]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.venv-shramii/
+.tmp/
+.env
+*.egg-info/
+.dist-info/
+.build/
+.coverage
+.pytest_cache/
+.mypy_cache/
+.tox/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets (never commit real values)
+.env
+*.pem
+*.key
+
+# Logs
+*.log
+logs/
