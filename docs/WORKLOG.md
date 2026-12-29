@@ -522,3 +522,21 @@ A fresh D-drive venv used Python 3.13.17 with `include-system-site-packages=fals
 | `python -B -X utf8 -m app.ui.simulator` | E01–E08: 8/8 passed (exit 0) |
 
 This fresh run is distinct from the historical full offline suite (142 passed, 10 hosted tests skipped). Browser, hosted PostgreSQL and MongoDB, Gemini and LangSmith checks were not rerun here. No credentials, real data or runtime source changes were needed for the clean installation. The separate opt-out issue candidate was tested locally but has not been published.
+
+
+## 29 December 2026 · Final scoped release and calendar
+
+The public assignment runtime was updated by separately reviewed and merged issue PRs, preserving one-file commits. Each stage was rechecked on Windows in the clean D-drive virtual environment, with actual FastAPI localhost and isolated headless Edge browser reviewer interaction (synthetic data, mock mode, no model/tracing or real database calls). The final verified runtime tree is `41010008219b358b1a0760e0d77d252475781c7e`, integrated at main `dfb104f2b1793d4958333b94bf56d8106b3949be`; exact PR-to-merge tree comparisons reported no changes.
+
+| Scope | Local stage result | Published result |
+|---|---|---|
+| Published base, isolated setup/doc evidence | 141 unit/integration, E01–E08 and actual reviewer smoke | Issues #5 and #7 completed |
+| #1 opt-out confirmation | 17 new regressions; 158 cumulative tests; actual reviewer suppression | [PR #10](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/pull/10), merged |
+| #3 booking validation | 105 new regressions; 263 cumulative tests; actual HTTP valid claim/rejected inputs | [PR #11](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/pull/11), merged |
+| #2 mock schedule | 269 cumulative tests; actual HTTP claim, filtered schedule, cancellation | [PR #12](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/pull/12), merged |
+| #6 offline quality | 274 cumulative tests, pip check, E01–E08 and browser smoke | [PR #13](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/pull/13), both push and PR hosted CI successful |
+| #9 calendar UI | 276 cumulative tests; actual calendar day/week, navigation, filter, mutations, reset and mobile browser | [PR #14](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/pull/14), both push and PR hosted CI successful |
+
+Hosted [final PR run 52469433604](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/actions/runs/52469433604) verified binary-pinned Windows installation, no broken requirements, 276 tests passed and all E01–E08 scenarios passed. Calendar browser verification occurred separately on actual local Windows with a synthetic [screenshot](evidence/calendar-week.png); the hosted workflow does not run physical speech or browser tests.
+
+Seven issues are closed (#1,#2,#3,#5,#6,#7,#9). #4 opt-out audit candidate is intentionally **not** in this published tree; fresh actual disposable Neon/Atlas evidence is outstanding. #8 final playable three-minute video link and applicant sign-off remain pending. Previously verified hosted data, Gemini and trace results are historical, not a fresh run of this runtime; production readiness is not claimed.
