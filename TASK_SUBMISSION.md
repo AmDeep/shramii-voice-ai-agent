@@ -24,14 +24,13 @@
 | Employer requirement | Where to review | Evidence status |
 |---|---|---|
 | Source repository, README and repeatable setup | [Repository](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent), [README](README.md), [Setup](SETUP.md) | Published code and documented isolated setup |
-| Three-minute demo video | **Video 1 — screen recording and mandatory scenarios:** URL pending applicant upload | Add actual reviewer-accessible URL after recording; verify signed-out playback |
-| Supplementary voice demo (optional) | **Video 2 — browser microphone and spoken response:** URL pending applicant upload | Optional additional evidence; not a substitute for the requested main demo |
+| Combined demo video | [Shramii Voice AI Agent — AI/ML Internship Assignment](https://youtu.be/heLYyM9Q70Q) | Applicant supplied one video combining the screen recording, architecture/test evidence and browser-assisted voice demonstration; verify signed-out playback |
 | A successful and a failed/handoff trace | [Successful booking](https://smith.langchain.com/public/0fa05d9a-b20f-448b-b34c-e1a51d10dc74/r), [Urgent handoff](https://smith.langchain.com/public/bfb6d289-0537-4a78-844c-a3f438c9b888/r) | Two previously captured and signed-out-verified, redacted Local traces |
 | Agent flow diagram and integration design | [README architecture](README.md#architecture), [one-page design](docs/INTEGRATION.md), [architecture notes](docs/DESIGN.md) | Implemented workflow versus proposed platform integration distinguished |
 | Eight required test case results | [Section 4](#4-eight-mandatory-test-cases), [acceptance matrix](docs/ACCEPTANCE_MATRIX.md), [simulator](app/ui/simulator.py) | 8/8 recorded passing assertions on published runtime |
 | Ten structured training examples | [training/bilingual.jsonl](training/bilingual.jsonl) | Five Hindi and five English examples; no model training claimed |
 | PostgreSQL schema and tomorrow schedule query; MongoDB document and handoff query | [Section 5](#5-database-evidence), [demo queries](docs/DEMO_SCRIPT.md), [worklog](docs/WORKLOG.md) | Earlier isolated hosted read-back evidence recorded; reviewer runs offline |
-| Applicant explanation and review | [Reviewer walkthrough](docs/UI_DEMO_GUIDE.md), [submission checklist](docs/SUBMISSION.md) | Applicant review and final playable demo link pending |
+| Applicant explanation and review | [Reviewer walkthrough](docs/UI_DEMO_GUIDE.md), [submission checklist](docs/SUBMISSION.md) | Applicant review and signed-out playback confirmation pending |
 
 ## 2. Assignment tasks and implementation
 
@@ -216,4 +215,4 @@ For the 20-minute technical review, follow the [reviewer walkthrough](docs/UI_DE
 | Code clarity and documentation | 10 | README, setup, tests and this evidence index |
 | **Total** | **100** | Marks are the employer’s allocation, not an awarded score |
 
-**Remaining submission actions:** add the actual playable video URL(s), verify signed-out video/source/trace access, review the known limitations and complete the applicant’s final submission. Physical browser microphone recognition and audible playback are separate manual checks; these still images do not establish speech verification. The actual browser demo needs no paid API or hosted database credentials. The recorded hosted model/database tests were run separately; do not present them as a live result of this screenshot session. See [submission checklist](docs/SUBMISSION.md), [acceptance matrix](docs/ACCEPTANCE_MATRIX.md) and [release gates](docs/GO_NO_GO.md).
+**Remaining submission actions:** verify signed-out video/source/trace access, review the known limitations and complete the applicant’s final submission. The combined demo URL has been supplied above. Physical browser microphone recognition and audible playback are separate manual checks; these still images do not establish speech verification. The actual browser demo needs no paid API or hosted database credentials. The recorded hosted model/database tests were run separately; do not present them as a live result of this screenshot session. See [submission checklist](docs/SUBMISSION.md), [acceptance matrix](docs/ACCEPTANCE_MATRIX.md) and [release gates](docs/GO_NO_GO.md).
