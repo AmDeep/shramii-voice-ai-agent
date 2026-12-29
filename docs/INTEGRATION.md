@@ -38,4 +38,4 @@ flowchart LR
 **Build and evidence:** [Architecture](DESIGN.md) · [Acceptance matrix](ACCEPTANCE_MATRIX.md) · [Test evidence](WORKLOG.md) · [Demonstration queries](DEMO_SCRIPT.md).
 
 
-> **Open follow-up:** successful-path opt-out suppression was verified; the persistence-failure confirmation behavior is tracked in [issue #1](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/1). No fix or retest is claimed here.
+> **29 Dec release update:** [#1 / PR #10](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/pull/10) was merged after 17 failure/success regressions and actual localhost review passed. A failed/unconfirmed opt-out blocks contact pending staff review without claiming persistence; the pending hold is process-local, not a durable database write or restart guarantee. Fresh real database audit evidence remains open under [#4](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/4).

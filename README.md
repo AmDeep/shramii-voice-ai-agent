@@ -163,6 +163,14 @@ The project was built incrementally: documentation and fixtures → deterministi
 
 All direct dependency pins are in [requirements.txt](requirements.txt). The optional Gemini verifier is separate from the offline browser reviewer, not required for the mock booking flow. No Redis cache, payment system, actual phone dialer or production deployment is required for this assignment.
 
+### Technician schedule calendar
+
+The reviewer now has a session-scoped day/week calendar with date navigation, technician filtering and actual booking, reschedule and cancellation updates. Empty days explicitly do not guarantee availability. The schedule remains derived from the current isolated mock session, not a second booking authority.
+
+![Actual synthetic weekly calendar screenshot](docs/evidence/calendar-week.png)
+
+[Calendar walkthrough](docs/UI_DEMO_GUIDE.md)
+
 ## Architecture
 
 ### 1. System context and storage boundaries
@@ -283,20 +291,21 @@ See the [technical design](docs/DESIGN.md), [TRD](docs/TRD.md) and [one-page int
 
 ## Verification and test results
 
-The following are **recorded results** from the Windows implementation work on 28 December 2026. They are not a fresh combined hosted run on this documentation revision. Run the corresponding commands above to verify your own setup.
+The following are **recorded results**, with the latest published runtime verified on 29 December 2026. Earlier hosted database/model/trace evidence and voice checkpoints remain separate; they were not all rerun on the final runtime. Run the corresponding commands above to verify your own setup.
 
 | Check | Recorded result | Scope |
 |---|---:|---|
-| Offline pytest (`tests`) | **142 passed / 10 skipped** | Hosted PostgreSQL tests intentionally skipped |
+| Latest offline unit/integration tests | **276 passed** | Actual Windows localhost stage and both hosted Offline quality CI runs for PR #14 (hosted PostgreSQL is not part of this suite) |
+| Earlier full offline pytest (`tests`, 28 Dec) | 142 passed / 10 skipped | Historical voice checkpoint; hosted PostgreSQL tests intentionally skipped |
 | Mandatory E01–E08 simulator | **8/8 passed** | Isolated deterministic synthetic scenarios |
-| Reviewer API regressions | **22 passed** | Subset of offline suite; not added to 142 |
+| Earlier reviewer API regressions | 22 passed | Subset of historical offline suite; not additive |
 | PostgreSQL concurrency | **11 passed** | Earlier separate Neon run, disposable schema; not rerun after reviewer/speech updates |
-| Browser interaction | **Passed** | 1440 px, 390 px, 320 px; mobile and desktop, controlled failure/reset, permission denial and simulated speech |
+| Browser interaction | **Passed** | Actual Windows localhost per-stage reviewer, all eight scenario buttons, calendar day/week/filter/confirm/reschedule/cancel/reset/mobile; prior voice fallback tests are historical |
 | Actual hosted graph and RAG | **Passed (recorded)** | Neon + Atlas booking, handoffs, reschedule/replay, opt-out, evidence retrieval |
 | Actual Gemini extraction | **2/2 final checks passed** | Synthetic English + Hindi fields; bounded lexical equivalence, separate opt-in verifier |
 | LangSmith reviewer traces | **2 verified** | Booking and urgent handoff, 17 redacted spans, signed-out access checked |
 | Bilingual fixtures | **10 validated** | Five English and five Hindi JSONL examples |
-| Clean dependency gate (29 Dec) | **Passed** | Fresh isolated Windows Python 3.13.17; pinned install and `pip check` exit 0; 141 unit/integration tests and 8/8 simulator cases passed |
+| Clean dependency gate (29 Dec) | **Passed** | Fresh local Windows Python 3.13.17 and hosted Windows Offline quality gate, pinned install and `pip check` exit 0 |
 | Real microphone / audible output | **Not verified** | Manual device check; no live telephony claim |
 
 ### Eight mandatory edge cases
@@ -312,7 +321,7 @@ The following are **recorded results** from the Windows implementation work on 2
 | E07 | Unknown repair cost | PASS — grounded abstention |
 | E08 | Do not call again | PASS — opt-out and follow-up suppression |
 
-[Full acceptance matrix](docs/ACCEPTANCE_MATRIX.md) · [Evaluation design](docs/EVALS.md) · [Execution log and exact commands](docs/WORKLOG.md)
+[Full acceptance matrix](docs/ACCEPTANCE_MATRIX.md) · [Evaluation design](docs/EVALS.md) · [Execution log and exact commands](docs/WORKLOG.md) · [Offline quality gate](docs/OFFLINE_QUALITY_GATE.md) · [Hosted PR #14 CI](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/actions/runs/52469433604)
 
 ## Hosted database checks
 
@@ -380,4 +389,4 @@ shramii-voice-ai-agent/
 | Bilingual 10-example dataset | [training/bilingual.jsonl](training/bilingual.jsonl) |
 | PostgreSQL schedule / MongoDB handoff queries | [Recording script and queries](docs/DEMO_SCRIPT.md) |
 
-**Readiness:** the local reviewer demo has recorded GO evidence. [Open issue follow-ups](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues) remain tracked; in particular, the opt-out persistence failure confirmation fix remains a local candidate (the successful E08 path passed). Final submission still requires the actual recording, verification that the video and trace links work for the reviewer, and applicant review. Independent release sign-off remains open. No production readiness or live-call claim is made.
+**Readiness:** the local reviewer demo has recorded GO evidence. Seven scoped issues are closed: #1, #2, #3, #5, #6, #7 and #9. [#4](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/4) remains open for fresh disposable database audit evidence, and [#8](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/8) for the final video. #1's opt-out failure safety policy is merged and tested offline; pending suppression is process-local, not durable across restart. Final submission still requires the actual recording, verification that the video and trace links work for the reviewer, and applicant review. Independent release sign-off remains open. No production readiness or live-call claim is made.

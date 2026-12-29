@@ -65,7 +65,8 @@ Green denotes recorded implementation/verification; amber denotes remaining subm
 
 | Checkpoint | Recorded outcome | Boundary |
 |---|---|---|
-| Offline reviewer and optional voice | 142 passed; 10 hosted PostgreSQL tests skipped | Latest recorded full suite using explicit mock mode |
+| Offline reviewer and optional voice (historical) | 142 passed; 10 hosted PostgreSQL tests skipped | 28 Dec checkpoint using explicit mock mode |
+| Final 29 Dec integration | 276 passed locally and hosted, 8/8 simulator | Calendar browser regression, booking validation, schedule and opt-out scope; real DB not rerun |
 | Mandatory scenario simulator | E01–E08 passed | No real customer messages or model calls |
 | Browser reviewer | Desktop/mobile interaction and native permission-denial fallback passed; simulated speech events covered | Physical microphone recognition and audible playback not verified |
 | Hosted PostgreSQL / concurrency | 11 passed at prior hosted checkpoint | Dedicated disposable schemas; not rerun after final offline UI/voice changes |
@@ -87,4 +88,4 @@ Refer to the dated [worklog](WORKLOG.md) for exact commands/results and the [acc
 New features, performance tuning, production hosting, no-code deployment, and external telephony are **not** required to close the submission and should not delay mandatory evidence or the recording.
 
 
-> **Open follow-up:** successful-path opt-out suppression was verified; the persistence-failure confirmation behavior is tracked in [issue #1](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/1). No fix or retest is claimed here.
+> **29 Dec release update:** [#1 / PR #10](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/pull/10) was merged after 17 failure/success regressions and actual localhost review passed. A failed/unconfirmed opt-out blocks contact pending staff review without claiming persistence; the pending hold is process-local, not a durable database write or restart guarantee. Fresh real database audit evidence remains open under [#4](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/4).

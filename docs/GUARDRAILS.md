@@ -38,7 +38,7 @@
 
 ## 5. Opt-out and contact suppression (E08)
 
-- Successful opt-out updates `customers.opt_out` in the hosted PostgreSQL path; successful suppression was verified. Separate MongoDB opt-out persistence was not demonstrated. False confirmation when persistence fails is tracked in [issue #1](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/1), and must not be described as already fixed.
+- Successful opt-out updates `customers.opt_out` in the hosted PostgreSQL path; successful suppression was verified. Separate MongoDB opt-out persistence was not demonstrated. False confirmation when persistence fails was corrected and merged in [PR #10](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/pull/10). Unconfirmed persistence routes to staff review and blocks outbound contact without claiming success. The pending hold is process-local; actual disposable database audit evidence remains open under #4.
 - Any subsequent simulated outbound contact for that customer is suppressed; API returns "suppressed" without dialing.
 - Opt-out does not delete booking history (audit preserved).
 

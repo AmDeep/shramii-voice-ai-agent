@@ -238,7 +238,7 @@ Run the offline commands from the repository root with the flags shown in [READM
 
 | Verification | Last recorded result | Boundary |
 | --- | --- | --- |
-| Full offline Python suite | 142 passed, 10 hosted PostgreSQL tests skipped | Final optional voice checkpoint |
+| Final offline Python suite | 276 passed locally and hosted | Exact stage containing #1/#2/#3/#6/#9; hosted DB tests excluded |
 | CLI simulator | E01–E08 passed | Shared synthetic scenario fixtures |
 | Live PostgreSQL concurrency | 11 passed in prior isolated Neon run | Separate from later reviewer changes |
 | Live PostgreSQL and MongoDB | Booking, handoff, retrieval, opt-out, schedules and read-back passed | Synthetic hosted fixture, not production |
@@ -251,4 +251,4 @@ Verification limits: the old inherited environment had documented dependency con
 Future work is intentionally separate from the required assignment: real telephony, production identity/authorization, live operational scheduling, human-review queue delivery, durable audit reconciliation, deployment monitoring and broader load/language evaluations.
 
 
-> **Open follow-up:** successful-path opt-out suppression was verified; the persistence-failure confirmation behavior is tracked in [issue #1](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/1). No fix or retest is claimed here.
+> **29 Dec release update:** [#1 / PR #10](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/pull/10) was merged after 17 failure/success regressions and actual localhost review passed. A failed/unconfirmed opt-out blocks contact pending staff review without claiming persistence; the pending hold is process-local, not a durable database write or restart guarantee. Fresh real database audit evidence remains open under [#4](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/4).
