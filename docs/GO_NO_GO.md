@@ -9,7 +9,7 @@
 | Gate | Status | Notes |
 |---|---|---|
 | Mandatory E01–E08 | Recorded PASS (8/8) | Same fixtures shared by CLI and reviewer panel. |
-| Offline tests | Recorded PASS | 142 passed / 10 hosted tests skipped after voice controls. |
+| Offline tests | PASS | 276 passed in isolated Windows final stage and exact PR #14 hosted check. Hosted DB tests are not claimed as part of this suite. |
 | Hosted scheduling | Recorded PASS (earlier separate 11 tests) | Disposable Neon schemas; not a rerun after all later UI changes. |
 | Hosted graph / retrieval / audit | Recorded PASS | Synthetic Neon and Atlas; no live calls. |
 | Real bilingual Gemini verifier | Recorded PASS (2/2 final) | Bounded English/Hindi synthetic checks, not general accuracy. |
@@ -17,7 +17,7 @@
 | Public repository | Available | Direct reviewer access was verified; retain secret-scanned files only. |
 | Live device voice readiness | NOT VERIFIED | Simulated speech and denial fallback tested, physical input and audible playback not yet tested. |
 | Clean dependency installation | PASS | Fresh isolated Windows Python 3.13.17: pinned binary install, pip check, 141 unit/integration tests, 8/8 simulator. Historical inherited conflicts remain documented. |
-| Open issue follow-ups | OPEN | Including opt-out persistence failure confirmation, schedule and CI improvements. Passing E08 success fixture does not resolve persistence failure. |
+| Open issue follow-ups | OPEN | #1/#2/#3/#5/#6/#7/#9 closed after scoped verification. #4 fresh actual database audit and #8 playable video remain open. |
 | Three-minute video | PENDING | Actual playable reviewer-accessible URL required. |
 | Applicant/independent review | PENDING | Review evidence, explain the system, and submit the package. |
 
