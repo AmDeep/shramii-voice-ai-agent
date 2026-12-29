@@ -62,7 +62,7 @@ $env:PIP_CACHE_DIR = Join-Path $PWD '.tmp\pip-cache'
 & $shramiiPython -m pip check
 ```
 
-The original D:\TaskSubmission environment used inherited system packages and had three documented unrelated dependency conflicts. A clean, isolated install is the recommended reviewer path; its success is not assumed until the commands pass. See [recorded dependency evidence](docs/WORKLOG.md). Do not paste secrets or connection strings into the repository.
+The original D:\TaskSubmission environment used inherited system packages and had documented unrelated dependency conflicts. On 29 December, a fresh isolated Windows D-drive Python 3.13.17 environment installed the pinned requirements from official PyPI binary packages, passed `pip check`, 141 unit/integration tests and all eight simulator scenarios against the tracked runtime (no hosted services). See [recorded dependency evidence](docs/WORKLOG.md). Do not paste secrets or connection strings into the repository.
 
 **3. Set explicit offline configuration.** Use the same PowerShell session for the tests and server. No `.env` is needed for this mode.
 
@@ -276,7 +276,7 @@ The following are **recorded results** from the Windows implementation work on 2
 | Actual Gemini extraction | **2/2 final checks passed** | Synthetic English + Hindi fields; bounded lexical equivalence, separate opt-in verifier |
 | LangSmith reviewer traces | **2 verified** | Booking and urgent handoff, 17 redacted spans, signed-out access checked |
 | Bilingual fixtures | **10 validated** | Five English and five Hindi JSONL examples |
-| Clean dependency gate | **Open** | Three inherited environment conflicts documented; fresh isolated install still needs check |
+| Clean dependency gate (29 Dec) | **Passed** | Fresh isolated Windows Python 3.13.17; pinned install and `pip check` exit 0; 141 unit/integration tests and 8/8 simulator cases passed |
 | Real microphone / audible output | **Not verified** | Manual device check; no live telephony claim |
 
 ### Eight mandatory edge cases
@@ -360,4 +360,4 @@ shramii-voice-ai-agent/
 | Bilingual 10-example dataset | [training/bilingual.jsonl](training/bilingual.jsonl) |
 | PostgreSQL schedule / MongoDB handoff queries | [Recording script and queries](docs/DEMO_SCRIPT.md) |
 
-**Readiness:** the local reviewer demo has recorded GO evidence. [Open issue follow-ups](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues) remain tracked; in particular, opt-out persistence failure confirmation and clean dependency installation need further verification/fix (the successful E08 path passed). Final submission still requires the actual recording, verification that the video and trace links work for the reviewer, and applicant review. Independent release sign-off and clean-install verification remain open. No production readiness or live-call claim is made.
+**Readiness:** the local reviewer demo has recorded GO evidence. [Open issue follow-ups](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues) remain tracked; in particular, the opt-out persistence failure confirmation fix remains a local candidate (the successful E08 path passed). Final submission still requires the actual recording, verification that the video and trace links work for the reviewer, and applicant review. Independent release sign-off remains open. No production readiness or live-call claim is made.
