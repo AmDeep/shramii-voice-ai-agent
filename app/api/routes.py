@@ -232,11 +232,13 @@ def reschedule_slot(
 def get_tomorrow_schedule(
     technician_id: Optional[int] = None,
 ) -> dict:
-    """Return tomorrow's schedule grouped by technician."""
-    base = datetime.now(KOLKATA).replace(hour=0, minute=0, second=0, microsecond=0)
+    """Return tomorrow's stored visit records, ordered by technician/time."""
+    live = _use_postgres()
+    now = datetime.now(KOLKATA) if live else _mock_scheduler.clock().astimezone(KOLKATA)
+    base = now.replace(hour=0, minute=0, second=0, microsecond=0)
     tomorrow = base + timedelta(days=1)
 
-    if _use_postgres():
+    if live:
         conn = _pg_conn()
         if conn is None:
             raise ConnectionError("PostgreSQL unavailable and APP_ENV != mock")
@@ -282,12 +284,29 @@ def get_tomorrow_schedule(
         finally:
             conn.close()
 
-    # Mock mode: return empty (Scheduler is per-instance, not persistent)
+    # Only the standalone booking API's scheduler; reviewer sessions own
+    # separate schedulers. Stored statuses are returned as-is, just like SQL.
+    end = tomorrow + timedelta(days=1)
+    visits = [
+        {
+            "id": slot.slot_id,
+            "customer_id": int(slot.customer_id) if slot.customer_id is not None else None,
+            "technician_id": int(slot.technician_id),
+            "scheduled_at": slot.scheduled_at.astimezone(KOLKATA).isoformat(),
+            "status": slot.status,
+            "reason": slot.reason,
+        }
+        for slot in sorted(
+            _mock_scheduler.snapshot_slots(),
+            key=lambda item: (int(item.technician_id), item.scheduled_at),
+        )
+        if tomorrow <= slot.scheduled_at < end
+        and (technician_id is None or int(slot.technician_id) == technician_id)
+    ]
     return {
         "date": tomorrow.date().isoformat(),
         "timezone": "Asia/Kolkata",
-        "visits": [],
-        "note": "mock mode — no persistent schedule",
+        "visits": visits,
     }
 
 
