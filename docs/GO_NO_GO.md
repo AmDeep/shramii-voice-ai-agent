@@ -16,7 +16,7 @@
 | Reviewer trace access | Recorded PASS | Two genuine redacted traces were read signed out. |
 | Public repository | Available | Direct reviewer access was verified; retain secret-scanned files only. |
 | Live device voice readiness | NOT VERIFIED | Simulated speech and denial fallback tested, physical input and audible playback not yet tested. |
-| Clean dependency installation | OPEN | Inherited environment has three documented conflicts; new isolated setup recommended and needs verification. |
+| Clean dependency installation | PASS | Fresh isolated Windows Python 3.13.17: pinned binary install, pip check, 141 unit/integration tests, 8/8 simulator. Historical inherited conflicts remain documented. |
 | Open issue follow-ups | OPEN | Including opt-out persistence failure confirmation, schedule and CI improvements. Passing E08 success fixture does not resolve persistence failure. |
 | Three-minute video | PENDING | Actual playable reviewer-accessible URL required. |
 | Applicant/independent review | PENDING | Review evidence, explain the system, and submit the package. |
