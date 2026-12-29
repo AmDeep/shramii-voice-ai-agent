@@ -18,7 +18,7 @@
 | R12 | Text simulation | E01–E08 ran in the simulator. |
 | R13 | Ten bilingual JSONL examples | Five English and five Hindi rows validated by fixture tests. |
 | R14 | Reproducible submission and demo deliverables | README, script, integration diagram, test evidence and two confirmed reviewer trace links prepared. Public repository and trace access verified; recorded video and final sign-off remain pending. |
-| R15 | Required stack | FastAPI claim/confirm/reschedule/replay checked locally. Live pgvector retrieval verified on Neon. A clean inherited-environment dependency check remains open. |
+| R15 | Required stack | FastAPI claim/confirm/reschedule/replay checked locally. Live pgvector retrieval verified on Neon. Fresh isolated Windows installation passed `pip check` and 141 tracked-runtime unit/integration tests on 29 December, with 8/8 simulator scenarios. The old inherited environment remains unsuitable. |
 | R16 | Model output validation | Pydantic structured contract and safe extraction failure tested. Deterministic scheduling takes explicit slot fields. |
 | R17 | Relational geography and skills | Schema applied to disposable Neon fixture. Active-slot index verified by competing SQL writes. |
 | R18 | Asia/Kolkata and injectable clock | Fixture date, SQL schedule and offline scheduling time checked. Holds use PostgreSQL time. |
