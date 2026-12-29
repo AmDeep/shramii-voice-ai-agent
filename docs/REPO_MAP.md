@@ -1,97 +1,44 @@
-# docs/REPO_MAP.md — Intended file tree and interfaces
+# Repository map | Shramii Voice AI Agent
 
-**Status:** Intended tree (Phase Zero). Files marked "planned" do not exist yet; no empty stubs are created.
-**Owner:** Role A — Architecture / project lead.
-**Cross-links:** docs/TRD.md, docs/PHASES.md, docs/ACCEPTANCE_MATRIX.md.
+**Status:** implemented prototype. This map describes the checked repository, not a proposed folder structure.
 
-## Intended tree
+[README](../README.md) · [TRD](TRD.md) · [Design](DESIGN.md) · [Development phases](PHASES.md)
 
-```
-shramii-assignment/                 (repo root — documentation phase)
-├── README.md
-├── AGENTS.md
-├── .env.example                    (names only, no real keys)
-├── .gitignore
-├── requirements.txt                (planned, Phase 1 — pinned versions)
-├── app/
-│   ├── __init__.py
-│   ├── agents/
-│   │   ├── calling_agent.py        (planned: Phase 2 — Role C)
-│   │   ├── information_agent.py    (planned: Phase 2 — Role C)
-│   │   └── scheduling_agent.py     (planned: Phase 2 — Role C)
-│   ├── workflow/
-│   │   ├── state.py                (planned: Phase 1 — Role A — GraphState TypedDict)
-│   │   ├── graph.py                (planned: Phase 2 — Role C — LangGraph builder)
-│   │   └── routing.py              (planned: Phase 2 — Role C — conditional edges)
-│   ├── services/
-│   │   ├── booking.py              (planned: Phase 4 — Role B — transactions)
-│   │   ├── waitlist.py             (planned: Phase 4 — Role B — eligibility/ranking)
-│   │   ├── retrieval.py            (planned: Phase 3 — Role D — pgvector RAG)
-│   │   └── guardrails.py           (planned: Phase 3 — Role D — safety/abstention)
-│   ├── db/
-│   │   ├── postgres.py             (planned: Phase 4 — Role B — SQL client)
-│   │   ├── mongo.py                (planned: Phase 3/4 — Role B/D — Mongo client)
-│   │   ├── schema.sql              (planned: Phase 1 — Role B — DDL + indexes)
-│   │   └── seed.py                 (planned: Phase 1 — Role B — synthetic fixtures)
-│   ├── schemas/
-│   │   ├── requests.py             (planned: Phase 2 — Role C)
-│   │   ├── responses.py            (planned: Phase 2 — Role C)
-│   │   └── extraction.py           (planned: Phase 2 — Role C/D — Pydantic extraction)
-│   ├── api/
-│   │   ├── routes.py               (planned: Phase 4 — Role C — FastAPI routes)
-│   │   └── main.py                 (planned: Phase 4 — Role C — app + health)
-│   └── ui/                         (planned later: text simulator; speech Phase 7 only)
-├── knowledge/
-│   ├── faq.json                    (planned: Phase 1 — synthetic FAQ, Role D)
-│   └── price_list.json             (planned: Phase 1 — price bands only, Role D)
-├── training/
-│   └── bilingual.jsonl             (planned: Phase 1 — 10 examples, Role F)
-├── tests/
-│   ├── unit/
-│   │   ├── test_scheduler.py       (planned: Phase 1 — Role E)
-│   │   ├── test_fixtures.py        (planned: Phase 1 — Role E)
-│   │   ├── test_hold_expiry.py     (planned: Phase 4 — Role E — extra X2)
-│   │   ├── test_waitlist.py        (planned: Phase 4 — Role E — extra X4)
-│   │   └── test_retrieval.py       (planned: Phase 3 — Role E — extra X6)
-│   ├── integration/
-│   │   └── test_e01_to_e08.py      (planned: Phase 4 — Role E)
-│   ├── concurrency/
-│   │   └── test_double_booking.py  (planned: Phase 4 — Role E — extra X1)
-│   └── evals/
-│       └── trace_plan.py           (planned: Phase 5 — Role E)
-├── docs/
-│   ├── PRD.md | TRD.md | DESIGN.md | PHASES.md
-│   ├── ACCEPTANCE_MATRIX.md | EVALS.md | GUARDRAILS.md
-│   ├── INTEGRATION.md | DEMO_SCRIPT.md | DECISIONS.md
-│   ├── WORKLOG.md | REPO_MAP.md | HOOK_STRATEGY.md | GO_NO_GO.md
-│   └── diagram.mmd                 (planned: workflow diagram, Role F)
-├── .agents/
-│   └── roles/
-│       ├── role_architect.md       (Role A)
-│       ├── role_database_engineer.md (Role B)
-│       ├── role_workflow_engineer.md (Role C)
-│       ├── role_retrieval_engineer.md (Role D)
-│       ├── role_qa_engineer.md     (Role E)
-│       ├── role_demo_engineer.md   (Role F)
-│       └── role_reviewer.md        (Role G)
-├── .skills/
-│   ├── requirements_to_test.md
-│   ├── langgraph_state_route.md
-│   ├── postgres_scheduling.md
-│   ├── grounded_rag.md
-│   ├── privacy_handoff.md
-│   └── regression_documentation.md
-└── demo_video.*                    (planned: Phase 6, local file only, not published)
+## Source code
+
+```text
+app/
+├── agents/                 calling_agent, information_agent, scheduling_agent
+├── api/                    main.py (FastAPI app), routes.py (adapters)
+├── llm/                    adapter.py (optional Gemini structured extraction)
+├── schemas/                requests, responses, extraction models
+├── services/               booking, reschedule, retrieval, guardrails
+├── ui/                     reviewer, simulator, verify_live, verify_gemini, evidence
+│   └── static/             index.html, demo.css, demo.js, voice.js
+├── workflow/               graph.py, state.py, routing.py
+└── config.py               runtime modes and environment precedence
+
+db/                         schema.sql, seed.py, postgres.py, mongo.py, isolated.py, provision.py
+knowledge/                  faq.json, price_list.json
+training/                   bilingual.jsonl (ten synthetic examples)
+tests/                      unit/, integration/, concurrency/, browser/
+docs/                       design, requirements, evidence, guide and delivery documents
 ```
 
-## Interface contracts (planned, not implemented)
+## Interfaces to start with
 
-- `GraphState` (TypedDict): session_id, channel, turn, customer_id, visit_id, appliance_problem, address_landmark, preferred_time, lang, extracted, call_response, decision, handoff, handoff_reason, opt_out, evidence_ids, abstained, error.
-- `Extraction` (Pydantic): appliance_problem: str; address_landmark: str; preferred_time: datetime (Asia/Kolkata); lang: Literal["hi","en","mixed"].
-- `CallResponse.outcome`: Literal["confirmed","cancelled","reschedule","invalid","no_answer"].
-- `Decision`: technician_id, slot, reason: str, handoff: bool, handoff_reason: Optional[str].
-- `POST /simulate/call`, `POST /information/extract`, `POST /schedule/decide`, `GET /schedule/tomorrow`, `POST /opt-out`, `GET /health`.
+| Need | Source / guide |
+|---|---|
+| Start FastAPI | [app/api/main.py](../app/api/main.py) · [installation](../README.md#installation) |
+| Find reviewer routes | [app/ui/reviewer.py](../app/ui/reviewer.py) · [UI guide](UI_DEMO_GUIDE.md) |
+| Inspect the state machine | [app/workflow/graph.py](../app/workflow/graph.py) · [state](../app/workflow/state.py) · [routing](../app/workflow/routing.py) |
+| Inspect booking rules | [app/services/booking.py](../app/services/booking.py) · [PostgreSQL implementation](../db/postgres.py) |
+| Locate retrieval/guardrails | [app/services/retrieval.py](../app/services/retrieval.py) · [guardrails](../app/services/guardrails.py) |
+| Understand DB fixtures | [schema.sql](../db/schema.sql) · [seed.py](../db/seed.py) · [isolated verification](../db/isolated.py) |
+| Review test evidence | [tests](../tests/) · [acceptance matrix](ACCEPTANCE_MATRIX.md) · [worklog](WORKLOG.md) |
 
-## Configuration (not duplicated)
+## API overview
 
-Environment variables only in `.env.example`; no configuration duplicated across docs and code.
+The actual FastAPI routes include `/call/record`, `/booking/claim`, `/booking/confirm`, `/booking/cancel`, `/booking/reschedule`, `/schedule/tomorrow`, `/opt-out` and `/health`. The HTML reviewer has separate mock-only `/demo` routes. Open `/docs` on the locally launched server for the actual OpenAPI schema. See the [TRD](TRD.md) for the exact interface contracts.
+
+Configuration names live in [.env.example](../.env.example), and actual credentials remain outside version control. Work ownership and review rules are in [AGENTS.md](../AGENTS.md).
