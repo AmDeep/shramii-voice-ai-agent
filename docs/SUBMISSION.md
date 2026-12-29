@@ -1,40 +1,48 @@
-# Submission checklist
+# Submission checklist | Shramii Voice AI Agent
 
-| Employer deliverable | Readiness |
+> **Deadline:** 29 December 2026, approximately 18:03 IST.
+> **Current scope:** reviewable assignment prototype, synthetic data only. The final recording and applicant review remain outstanding.
+
+[README](../README.md) · [Reviewer walkthrough](UI_DEMO_GUIDE.md) · [Acceptance matrix](ACCEPTANCE_MATRIX.md) · [Worklog](WORKLOG.md)
+
+## Deliverable checklist
+
+| Employer deliverable | Recorded readiness / next action |
 |---|---|
-| Repository and runnable Windows setup | Source and [README](../README.md) prepared. Repository publication and reviewer access pending. |
-| Three-minute demo | [Recording script](DEMO_SCRIPT.md) prepared. Record and verify the video link before sending. |
-| Successful and failed LangSmith traces | Both existing Local traces and their reviewer links verified while signed out. |
-| SQL schedule, MongoDB handoff and E01–E08 | [Queries](DEMO_SCRIPT.md), [scenario matrix](ACCEPTANCE_MATRIX.md) and [test evidence](WORKLOG.md). |
-| Bilingual fixtures, workflow diagram and integration design | [Ten examples](../training/bilingual.jsonl) and [one-page design](INTEGRATION.md). |
-| Live bilingual model verification | PASS: two real Gemini 3.5 Flash-Lite synthetic extractions, verified Free Tier and bounded lexical equivalence. See worklog. |
-| Local dependency check and final review | Three conflicting inherited packages leave `pip check` open. Independent release sign-off remains pending. |
+| Repository and runnable setup | [Public source repository](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent) readable without sign-in; [Windows setup](../README.md#installation) and mock reviewer instructions available. |
+| Three-minute demo | **Pending playable video URL.** Follow the [recording script](DEMO_SCRIPT.md), upload to YouTube (reviewer-accessible) and test signed-out playback. Add the actual URL to both README demo fields and the HR email. |
+| Successful and failed LangSmith traces | Two existing redacted Local traces verified while signed out; reuse the links below. |
+| E01–E08 and test evidence | Recorded 8/8 simulator pass, 142 offline tests passed and 10 hosted tests skipped. Earlier separate 11-test hosted concurrency pass; see [worklog](WORKLOG.md). |
+| SQL schedule and MongoDB handoff | [Reproducible queries](DEMO_SCRIPT.md), with recorded synthetic DB read-back. |
+| Bilingual examples | [Ten JSONL examples](../training/bilingual.jsonl), five per language. |
+| Workflow and integration design | [One-page integration design](INTEGRATION.md) and [architecture documentation](DESIGN.md). |
+| Live bilingual model verification | Recorded 2/2 final Gemini Flash-Lite synthetic extractions; free quota verified for that run. |
+| Final review | Clean isolated dependency check, independent release sign-off and applicant review remain open; physical microphone/actual playback not claimed verified. Open follow-ups are tracked in GitHub. |
 
-## Publish and verify access
+## Before sending
 
-1. Record using the [timed script](DEMO_SCRIPT.md) and upload the video with reviewer access. Open the final video link signed out and verify it plays, has usable audio and shows no secrets.
-2. Prepare the local Git working tree. From `D:\TaskSubmission`, run `git init -b main` if Git metadata is absent. Stage the submission allowlist with `git add -- .gitignore .env.example AGENTS.md README.md requirements.txt app db data docs knowledge training tests .agents .skills`. Confirm `git check-ignore -- .env .venv-shramii .tmp`, then inspect `git diff --cached --check`, `git diff --cached --stat`, and `git diff --cached`. Keep local diagnostic helpers and credentials out of the staged tree.
-3. Commit the reviewed tree. After approving repository visibility, create the intended remote, add it with `git remote add origin <repository-url>`, and use `git push -u origin main`. Verify the README, design and test evidence are visible from the reviewer account or a signed-out window for a public repo.
-4. Open both reviewer trace links without signing in. Fill in the draft below, review all links as the recipient will see them, then send it yourself.
+1. Start the **mock reviewer** in the local checkout using the README. Rehearse the [three-minute walkthrough](UI_DEMO_GUIDE.md); actual phone calls are not needed. Show synthetic data and observed outcomes only, keep `.env`, connection strings and key dashboards out of frame.
+2. Record, upload and open the final video signed out. Confirm it plays, has usable audio and the reviewer can see the project. Add the actual video URL to the README and reply below.
+3. Open the public repo, the latest README and the two trace links without signing in. Verify changes against actual evidence; review the known [release gates](GO_NO_GO.md). Never expose keys or real customer data.
+4. Reply to the original HR email with the completed deliverables and full name. Do not send a placeholder demo link or claim unrun tests. The applicant should be able to explain the architecture and decisions in the 20-minute review.
 
 ## Reviewer trace links
 
 - [Successful booking](https://smith.langchain.com/public/0fa05d9a-b20f-448b-b34c-e1a51d10dc74/r)
 - [Urgent handoff](https://smith.langchain.com/public/bfb6d289-0537-4a78-844c-a3f438c9b888/r)
 
-## Email draft
+## Email draft (not sent)
 
-**Subject** · Shramii Voice AI Agent assignment submission — [Full Name]
+Hello Shramii Hiring Team,
 
-Hello [HR Name],
+Please find my Voice AI Agent assignment submission below.
 
-Please find my Shramii Voice AI Agent assignment below.
-
-- Repository: [repository link]
-- Three-minute demo: [video link]
-- Successful booking trace: [reviewer trace link]
-- Urgent handoff trace: [reviewer trace link]
-- One-page integration design: [design link]
+- Repository: https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent
+- Three-minute demo: [INSERT VERIFIED VIDEO URL]
+- Successful booking trace: https://smith.langchain.com/public/0fa05d9a-b20f-448b-b34c-e1a51d10dc74/r
+- Urgent handoff trace: https://smith.langchain.com/public/bfb6d289-0537-4a78-844c-a3f438c9b888/r
+- Integration diagram/design: https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/blob/main/docs/INTEGRATION.md
+- Evaluation and required artifacts: https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/blob/main/docs/ACCEPTANCE_MATRIX.md
 
 Thank you,
 
