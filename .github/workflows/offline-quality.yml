@@ -1,0 +1,39 @@
+name: Offline quality
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Isolated Windows offline tests
+    runs-on: windows-latest
+    timeout-minutes: 12
+    env:
+      APP_ENV: mock
+      MOCK_MODE: "true"
+      GOOGLE_LLM_ENABLED: "false"
+      LANGSMITH_TRACING: "false"
+      LANGCHAIN_TRACING_V2: "false"
+      SHRAMII_TEST_POSTGRES: "false"
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONNOUSERSITE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Create isolated virtual environment
+        run: python -B -X utf8 -m venv .venv-ci
+      - name: Install pinned dependencies (binary wheels)
+        timeout-minutes: 7
+        run: >-
+          .\.venv-ci\Scripts\python.exe -B -X utf8 -m pip install --only-binary=:all: --no-cache-dir -r requirements.txt
+      - name: Dependency check, offline pytest and simulator
+        timeout-minutes: 5
+        run: .\.venv-ci\Scripts\python.exe -B -X utf8 scripts/offline_quality.py
