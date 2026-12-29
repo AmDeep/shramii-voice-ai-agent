@@ -12,12 +12,12 @@
 | Repository and runnable setup | [Public source repository](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent) readable without sign-in; [Windows setup](../README.md#installation) and mock reviewer instructions available. |
 | Three-minute demo | **Pending playable video URL.** Follow the [recording script](DEMO_SCRIPT.md), upload to YouTube (reviewer-accessible) and test signed-out playback. Add the actual URL to both README demo fields and the HR email. |
 | Successful and failed LangSmith traces | Two existing redacted Local traces verified while signed out; reuse the links below. |
-| E01–E08 and test evidence | Recorded 8/8 simulator pass, 142 offline tests passed and 10 hosted tests skipped. Earlier separate 11-test hosted concurrency pass; see [worklog](WORKLOG.md). |
+| E01–E08 and test evidence | Current published runtime: 276 offline unit/integration tests and 8/8 simulator, both local and hosted Windows CI. Actual localhost browser/calendar tested. Historical separate 11-test hosted concurrency evidence; see [worklog](WORKLOG.md). |
 | SQL schedule and MongoDB handoff | [Reproducible queries](DEMO_SCRIPT.md), with recorded synthetic DB read-back. |
 | Bilingual examples | [Ten JSONL examples](../training/bilingual.jsonl), five per language. |
 | Workflow and integration design | [One-page integration design](INTEGRATION.md) and [architecture documentation](DESIGN.md). |
 | Live bilingual model verification | Recorded 2/2 final Gemini Flash-Lite synthetic extractions; free quota verified for that run. |
-| Final review | Clean isolated Windows dependency check passed on 29 December (141 tracked-runtime tests, 8/8 simulator); independent release sign-off and applicant review remain open; physical microphone/actual playback not claimed verified. Open follow-ups are tracked in GitHub. |
+| Final review | Clean isolated Windows dependency check passed on 29 December; final published runtime verified 276/276 plus E01–E08 in hosted CI; independent release sign-off and applicant review remain open; physical microphone/actual playback not claimed verified. Open follow-ups are tracked in GitHub. |
 
 ## Before sending
 
