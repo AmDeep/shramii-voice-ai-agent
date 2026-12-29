@@ -508,3 +508,17 @@ The local reviewer now accepts editable microphone transcripts through its exist
 | Targeted Ruff and JavaScript syntax checks | Passed. |
 
 The reviewer ran in explicit mock mode with model calls and tracing disabled. The existing server-side Gemini verifier and its prior evidence remain separate from this browser test. No new Gemini calls, traces, shared database writes, or publication occurred. Physical microphone recognition and audible playback still require a consented device check before full voice readiness can be claimed.
+
+
+## 29 December 2026 · Clean isolated Windows installation
+
+A fresh D-drive venv used Python 3.13.17 with `include-system-site-packages=false`. The previous inherited environment still exhibited dependency conflicts; it was not modified. An official PyPI binary-only installation of the unchanged `requirements.txt` completed with exit 0 and `pip check` reported no broken requirements (exit 0).
+
+| Verified on the original tracked runtime (`8f62a120`; runtime unchanged by documentation head `304b0dc8`) | Actual result |
+|---|---|
+| Pinned package installation | PASS (exit 0) |
+| `python -m pip check` | PASS (exit 0) |
+| `python -B -X utf8 -m pytest -q tests/unit tests/integration` | 141 passed in 15.80 seconds |
+| `python -B -X utf8 -m app.ui.simulator` | E01–E08: 8/8 passed (exit 0) |
+
+This fresh run is distinct from the historical full offline suite (142 passed, 10 hosted tests skipped). Browser, hosted PostgreSQL and MongoDB, Gemini and LangSmith checks were not rerun here. No credentials, real data or runtime source changes were needed for the clean installation. The separate opt-out issue candidate was tested locally but has not been published.
