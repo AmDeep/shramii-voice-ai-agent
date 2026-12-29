@@ -159,7 +159,7 @@ These are recorded observations, not newly executed tests or a combined full hos
 - [x] Separate live PostgreSQL/MongoDB and bilingual model evidence recorded.
 - [x] Two authentic public reviewer trace links verified in the worklog.
 - [ ] Final playable three-minute video link attached and tested while signed out.
-- [ ] Clean dependency installation independently confirmed; known inherited-environment conflicts remain documented.
+- [x] Clean isolated Windows dependency installation and `pip check` verified on 29 December; 141 tracked-runtime tests and all 8 simulator scenarios passed. Historical inherited-environment conflicts remain documented.
 - [ ] Applicant completes final review and submits the employer-required package.
 
 The local reviewer demo is usable. Final submission sign-off is separate from a passing local suite; consult the [submission checklist](SUBMISSION.md).
