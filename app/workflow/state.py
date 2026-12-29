@@ -50,6 +50,7 @@ class GraphState(TypedDict, total=False):
     handoff: bool
     handoff_reason: Optional[str]
     opt_out: bool
+    contact_suppressed: bool
     evidence_ids: List[str]
     abstained: bool
     error: Optional[str]

@@ -39,7 +39,7 @@ from app.agents.scheduling_agent import route_on_decision
 from app.agents.scheduling_agent import scheduling_agent as sa_node
 from app.config import mock_mode
 from app.services.booking import Scheduler
-from app.services.guardrails import check_opt_out, record_opt_out
+from app.services.guardrails import outbound_contact_status, process_opt_out_request
 from app.services.retrieval import answer_query
 from app.workflow.state import GraphState
 from db.mongo import get_mongo
@@ -254,14 +254,7 @@ def _mock_rag_agent(state: GraphState) -> GraphState:
 
 
 def _mock_opt_out_agent(state: GraphState) -> GraphState:
-    cid = state.get("customer_id", "")
-    reason = "customer requested no further simulated contact"
-    out = record_opt_out(customer_id=cid, reason=reason)
-    state["opt_out_processed"] = True
-    state["opt_out"] = True
-    state["error"] = f"Opt-out recorded for {cid}: {out.suppressed}"
-    state["turn"] = state.get("turn", 0) + 1
-    return state
+    return process_opt_out_request(state)
 
 
 # --- entry routing -----------------------------------------------------------
@@ -343,14 +336,7 @@ class ShramiiGraph:
             return state
 
         def opt_out_agent(state: GraphState) -> GraphState:
-            cid = state.get("customer_id", "")
-            reason = "customer requested no further simulated contact"
-            out = record_opt_out(customer_id=cid, reason=reason)
-            state["opt_out_processed"] = True
-            state["opt_out"] = True
-            state["error"] = f"Opt-out recorded for {cid}: {out.suppressed}"
-            state["turn"] = state.get("turn", 0) + 1
-            return state
+            return process_opt_out_request(state)
 
         builder.add_node("calling_agent", calling)
         builder.add_node("information_agent", information)
@@ -493,11 +479,24 @@ class ShramiiGraph:
         state.setdefault("opt_out_processed", False)
 
         customer = state.get("customer_id")
-        if state.get("channel", "call") == "call" and customer and check_opt_out(customer):
-            state["opt_out"] = True
-            state["error"] = "simulated outbound contact suppressed"
-            state["_booking_mutated"] = False
-            return state
+        dtmf = (state.get("call_response") or {}).get("dtmf")
+        if state.get("channel", "call") == "call" and (customer or dtmf in ("1", "2", "3")):
+            status = outbound_contact_status(customer)
+            if status != "allowed":
+                confirmed = status == "confirmed"
+                state["opt_out_processed"] = False
+                state["opt_out"] = confirmed
+                state["contact_suppressed"] = True
+                state["error"] = (
+                    "simulated outbound contact suppressed" if confirmed
+                    else "Outbound contact blocked: opt-out status could not be confirmed."
+                )
+                state["_booking_mutated"] = False
+                if not confirmed:
+                    state["abstained"] = True
+                    state["handoff"] = True
+                    state["handoff_reason"] = "Customer identity or opt-out status needs staff review."
+                return state
 
         if _HAS_LANGGRAPH and self._graph is not None:
             if self._use_postgres:

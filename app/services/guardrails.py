@@ -14,6 +14,7 @@ from typing import Optional
 
 from app.config import mock_mode
 from app.schemas.responses import OptOutOut
+from app.workflow.state import GraphState
 
 # Safety keywords (Hindi + English)
 _BURNING_KEYWORDS = [
@@ -120,36 +121,102 @@ class OptOutStore:
 opt_out_store = OptOutStore()
 
 
-def check_opt_out(customer_id: str) -> bool:
-    """Return True if the customer has opted out (contact suppressed)."""
-    if mock_mode():
-        return opt_out_store.is_suppressed(customer_id)
-    from db.postgres import get_connection
+# This is a process-local safety hold, not proof of durable persistence.
+# Keep a failed or in-flight request blocked until the write is confirmed.
+_pending_opt_outs: set[tuple[str, str]] = set()
+_OPT_OUT_PENDING_MESSAGE = (
+    "Opt-out could not be confirmed; outbound contact is blocked pending staff review."
+)
 
+
+def _contact_key(customer_id: str | None) -> tuple[str, str] | None:
+    if not isinstance(customer_id, str) or not customer_id.strip():
+        return None
+    if mock_mode():
+        return ("mock", customer_id)
     try:
         customer = int(customer_id)
     except (TypeError, ValueError):
-        return True
-    with closing(get_connection()) as conn, conn.cursor() as cur:
-        cur.execute("SELECT opt_out FROM customers WHERE id = %s", (customer,))
-        row = cur.fetchone()
-    return row is None or row[0]
+        return None
+    return ("live", str(customer)) if customer > 0 else None
+
+
+def outbound_contact_status(customer_id: str | None) -> str:
+    """Distinguish confirmed opt-out, safety block, and allowed contact."""
+    key = _contact_key(customer_id)
+    if key is None:
+        return "blocked"
+    if key[0] == "mock":
+        if opt_out_store.is_suppressed(key[1]):
+            return "confirmed"
+        return "blocked" if key in _pending_opt_outs else "allowed"
+    if key in _pending_opt_outs:
+        return "blocked"
+    from db.postgres import get_connection
+
+    try:
+        with closing(get_connection()) as conn, conn.cursor() as cur:
+            cur.execute("SELECT opt_out FROM customers WHERE id = %s", (int(key[1]),))
+            row = cur.fetchone()
+    except Exception:
+        return "blocked"
+    if row is None or row[0] is None:
+        return "blocked"
+    return "confirmed" if row[0] else "allowed"
+
+
+def check_opt_out(customer_id: str) -> bool:
+    """Return True when outbound contact must be suppressed."""
+    return outbound_contact_status(customer_id) != "allowed"
 
 
 def record_opt_out(customer_id: str, reason: Optional[str] = None) -> OptOutOut:
-    """Record an opt-out and return confirmation."""
-    if mock_mode():
-        return opt_out_store.record(customer_id, reason)
-    from db.postgres import get_connection
+    """Record an opt-out; success means the authoritative store confirmed it."""
+    key = _contact_key(customer_id)
+    if key is None:
+        return OptOutOut(customer_id=customer_id or "", opt_out=False, suppressed=False, reason="customer ID required")
+    _pending_opt_outs.add(key)
+    if key[0] == "mock":
+        out = opt_out_store.record(customer_id, reason)
+    else:
+        from db.postgres import get_connection
 
-    try:
-        customer = int(customer_id)
-    except (TypeError, ValueError):
-        return OptOutOut(customer_id=customer_id, opt_out=False, suppressed=False, reason="customer ID required")
-    with closing(get_connection()) as conn, conn, conn.cursor() as cur:
-        cur.execute("UPDATE customers SET opt_out = TRUE WHERE id = %s", (customer,))
-        saved = cur.rowcount == 1
-    return OptOutOut(customer_id=customer_id, opt_out=saved, suppressed=saved, reason=reason if saved else "customer not found")
+        with closing(get_connection()) as conn, conn, conn.cursor() as cur:
+            cur.execute("UPDATE customers SET opt_out = TRUE WHERE id = %s", (int(key[1]),))
+            saved = cur.rowcount == 1
+        out = OptOutOut(customer_id=customer_id, opt_out=saved, suppressed=saved, reason=reason if saved else "customer not found")
+    if out.opt_out and out.suppressed:
+        _pending_opt_outs.discard(key)
+    return out
+
+
+def process_opt_out_request(state: GraphState) -> GraphState:
+    """One terminal policy for all graph paths; never imply an unconfirmed write."""
+    customer_id = state.get("customer_id")
+    key = _contact_key(customer_id)
+    saved = False
+    if key is not None:
+        _pending_opt_outs.add(key)
+        try:
+            out = record_opt_out(customer_id=customer_id, reason="customer requested no further simulated contact")
+            saved = bool(out.opt_out and out.suppressed)
+        except Exception:
+            # Provider details may contain sensitive values. Never return them.
+            saved = False
+        if saved:
+            _pending_opt_outs.discard(key)
+
+    state["opt_out_request"] = True
+    state["opt_out_processed"] = saved
+    state["opt_out"] = saved
+    state["contact_suppressed"] = True
+    state["_booking_mutated"] = False
+    state["abstained"] = True
+    state["handoff"] = not saved
+    state["handoff_reason"] = None if saved else "Opt-out persistence needs staff review."
+    state["error"] = "simulated outbound contact suppressed" if saved else _OPT_OUT_PENDING_MESSAGE
+    state["turn"] = state.get("turn", 0) + 1
+    return state
 
 
 __all__ = [
@@ -157,6 +224,8 @@ __all__ = [
     "is_opt_out",
     "check_opt_out",
     "record_opt_out",
+    "outbound_contact_status",
+    "process_opt_out_request",
     "OptOutStore",
     "opt_out_store",
     "_BURNING_GUIDANCE",
