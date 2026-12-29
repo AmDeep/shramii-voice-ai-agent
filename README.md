@@ -75,6 +75,26 @@ $env:LANGCHAIN_TRACING_V2 = 'false'
 $env:SHRAMII_TEST_POSTGRES = 'false'
 ```
 
+### Portable macOS / Linux alternative
+
+Use Python 3.13 in a fresh isolated venv. These are equivalent setup instructions; the recorded clean-install evidence above is from Windows, and macOS/Linux has not been independently rerun for this revision.
+
+```bash
+git clone https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent.git
+cd shramii-voice-ai-agent
+python3.13 -m venv .venv-shramii
+source .venv-shramii/bin/activate
+python -m pip install -r requirements.txt
+python -m pip check
+export APP_ENV=mock MOCK_MODE=true GOOGLE_LLM_ENABLED=false
+export LANGSMITH_TRACING=false LANGCHAIN_TRACING_V2=false SHRAMII_TEST_POSTGRES=false
+python -B -X utf8 -m pytest -q tests
+python -B -X utf8 -m app.ui.simulator
+python -B -X utf8 -m uvicorn app.api.main:app --host 127.0.0.1 --port 8000
+```
+
+Open the same local reviewer URL described below. No Docker, paid API, or hosted DB is required for this offline path.
+
 ## Interactive reviewer demo
 
 ### Step-by-step reviewer guide
