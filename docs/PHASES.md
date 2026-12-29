@@ -72,7 +72,7 @@ Green denotes recorded implementation/verification; amber denotes remaining subm
 | Live graph/database | Booking, handoffs, DTMF 3 replay, opt-out, pgvector evidence and Atlas reads verified | Synthetic data; separate from browser UI |
 | Bilingual Gemini | 2 qualifying final synthetic extractions matched expected fields within bounded lexical equivalence | Prior Free Tier verified; no live inference in reviewer |
 | LangSmith | Successful booking and urgent handoff trace roots plus 17 redacted spans read back; public reviewer links checked while signed out | Existing recorded trees; no new trace emitted for UI |
-| Dependencies | Three inherited package-version conflicts remain in `pip check` | No clean-environment pass or production deployment claimed |
+| Dependencies | Fresh isolated Windows pinned install and `pip check` pass on 29 December; 141 tracked-runtime tests and 8/8 simulator pass | Historical inherited conflicts documented; no production deployment claimed |
 
 Refer to the dated [worklog](WORKLOG.md) for exact commands/results and the [acceptance matrix](ACCEPTANCE_MATRIX.md) for R/E requirement mapping.
 
@@ -81,7 +81,7 @@ Refer to the dated [worklog](WORKLOG.md) for exact commands/results and the [acc
 1. Reproduce the local demo using the [quickstart](../README.md) and [UI guide](UI_DEMO_GUIDE.md).
 2. Record the three-minute walkthrough using the [demo script](DEMO_SCRIPT.md). Confirm the final video link plays in a signed-out session and exposes no credentials or private data.
 3. Verify the reviewer can access the repository, one-page design, required source/data files, and the existing two reviewer trace links. Keep unpublished/unverified demo links as placeholders until checked.
-4. Confirm the known inherited dependency conflicts and remaining physical speech limitations are disclosed, rather than presenting them as successful checks.
+4. Document the successful isolated setup distinctly from historical inherited conflicts and disclose remaining physical speech limitations.
 5. Complete independent/applicant review, then send the final employer reply according to the [submission checklist](SUBMISSION.md).
 
 New features, performance tuning, production hosting, no-code deployment, and external telephony are **not** required to close the submission and should not delay mandatory evidence or the recording.
