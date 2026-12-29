@@ -20,7 +20,7 @@
 
 ## 1. Technology stack
 
-The exact direct dependencies are in [requirements.txt](../requirements.txt), verified in the recorded Python 3.13.17 environment. This is not a claim of an independently clean transitive lockfile.
+The exact direct dependencies are in [requirements.txt](../requirements.txt), verified in the recorded Python 3.13.17 environment. Fresh isolated Windows installation and `pip check` also passed on 29 December; this is not a claim of a locked transitive dependency set.
 
 | Layer | Implementation | Recorded direct version / technology |
 | --- | --- | --- |
@@ -246,7 +246,7 @@ Run the offline commands from the repository root with the flags shown in [READM
 | Bilingual Gemini | Two final fixture extractions passed | Bounded Free Tier verification |
 | LangSmith | Two original trace roots and 17 stored redacted spans verified | Reuse existing reviewer links |
 
-Verification limits: the inherited environment still reports three dependency conflicts under `pip check`; hosted database checks were not rerun after the final offline UI/voice edits; external trace/Gemini evidence does not imply field accuracy; physical microphone recognition and audible playback require a consented device check. Final demo recording, dependency review and applicant release sign-off are outstanding. See [submission checklist](SUBMISSION.md).
+Verification limits: the old inherited environment had documented dependency conflicts, but a fresh isolated Windows setup passed `pip check`, 141 tracked-runtime unit/integration tests and the 8/8 simulator; hosted database checks were not rerun after the final offline UI/voice edits; external trace/Gemini evidence does not imply field accuracy; physical microphone recognition and audible playback require a consented device check. Final demo recording and applicant release sign-off are outstanding. See [submission checklist](SUBMISSION.md).
 
 Future work is intentionally separate from the required assignment: real telephony, production identity/authorization, live operational scheduling, human-review queue delivery, durable audit reconciliation, deployment monitoring and broader load/language evaluations.
 
