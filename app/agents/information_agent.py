@@ -15,7 +15,7 @@ from datetime import datetime
 from typing import Optional
 
 from app.schemas.extraction import Extraction, ExtractionResult
-from app.services.guardrails import check_safety, record_opt_out
+from app.services.guardrails import check_safety, process_opt_out_request
 from app.services.reschedule import (
     KOLKATA,
     is_time_only,
@@ -257,16 +257,8 @@ def information_agent(state: GraphState, *, conn=None) -> GraphState:
 
     # --- opt-out detection (E08) -------------------------------------------
     if _is_opt_out(raw_message):
-        state["abstained"] = True
-        state["handoff"] = False
         state["lang"] = detected_lang
-        cid = state.get("customer_id", "") or session_id
-        out = record_opt_out(customer_id=cid, reason="customer requested no further simulated contact")
-        state["opt_out_processed"] = True
-        state["opt_out"] = out.suppressed
-        state["error"] = "simulated outbound contact suppressed" if out.suppressed else out.reason
-        state["turn"] = state.get("turn", 0) + 1
-        return state
+        return process_opt_out_request(state)
 
     if (state.get("call_response") or {}).get("outcome") == "reschedule":
         received = state.get("requested_at") or datetime.now(KOLKATA)
