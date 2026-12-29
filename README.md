@@ -20,7 +20,7 @@ The system separates **language understanding from booking authority**. LangGrap
 
 > **Reviewer start here:** [step-by-step setup](SETUP.md) · [task-by-task submission, screenshots and evidence](TASK_SUBMISSION.md).
 >
-> **Demo videos (YouTube):** text workflow and voice walkthrough URLs are pending upload and reviewer-access verification. See the [recording plan and video entries](TASK_SUBMISSION.md) and [three-minute recording script](docs/DEMO_SCRIPT.md).
+> **Combined demo (YouTube):** [Watch the Shramii Voice AI Agent demonstration](https://youtu.be/heLYyM9Q70Q) — text workflow, test evidence and browser-assisted voice walkthrough in one video. See the [task submission and evidence](TASK_SUBMISSION.md).
 
 ## Contents
 
@@ -386,7 +386,7 @@ shramii-voice-ai-agent/
 | Deliverable | Status / link |
 |---|---|
 | Repository and installation | [Source repository](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent) · [Complete setup](SETUP.md) · [Quick installation](#installation) |
-| Three-minute YouTube demo | **Pending actual text-workflow video URL and optional voice walkthrough URL** · [Video entries and evidence index](TASK_SUBMISSION.md) · [Recording guide](docs/DEMO_SCRIPT.md) |
+| Combined YouTube demo | [Watch the demonstration](https://youtu.be/heLYyM9Q70Q) · [Task submission evidence](TASK_SUBMISSION.md) · [Recording guide](docs/DEMO_SCRIPT.md) |
 | Task-by-task reviewer evidence | [Task submission report with 11 screenshots](TASK_SUBMISSION.md) · manual walkthrough distinguished from the eight mandatory automated cases |
 | Successful booking trace | [Open original redacted trace](https://smith.langchain.com/public/0fa05d9a-b20f-448b-b34c-e1a51d10dc74/r) |
 | Urgent handoff trace | [Open original redacted trace](https://smith.langchain.com/public/bfb6d289-0537-4a78-844c-a3f438c9b888/r) |
@@ -395,4 +395,4 @@ shramii-voice-ai-agent/
 | Bilingual 10-example dataset | [training/bilingual.jsonl](training/bilingual.jsonl) |
 | PostgreSQL schedule / MongoDB handoff queries | [Recording script and queries](docs/DEMO_SCRIPT.md) |
 
-**Readiness:** the local reviewer demo has recorded GO evidence. Seven scoped issues are closed: #1, #2, #3, #5, #6, #7 and #9. [#4](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/4) remains open for fresh disposable database audit evidence, and [#8](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/8) for the final video. #1's opt-out failure safety policy is merged and tested offline; pending suppression is process-local, not durable across restart. Final submission still requires the actual recording, verification that the video and trace links work for the reviewer, and applicant review. Independent release sign-off remains open. No production readiness or live-call claim is made.
+**Readiness:** the local reviewer demo has recorded GO evidence. Seven scoped issues are closed: #1, #2, #3, #5, #6, #7 and #9. [#4](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/4) remains open for fresh disposable database audit evidence, and [#8](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/8) for the final video. #1's opt-out failure safety policy is merged and tested offline; pending suppression is process-local, not durable across restart. The applicant has supplied the combined demo link; final submission still requires reviewer-access/playback verification and applicant review. Independent release sign-off remains open. No production readiness or live-call claim is made.
