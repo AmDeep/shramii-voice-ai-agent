@@ -16,8 +16,12 @@ Endpoints:
 
 from __future__ import annotations
 
+from typing import Annotated
+
 from fastapi import FastAPI, HTTPException, Query
-from pydantic import AwareDatetime, BaseModel, Field
+from pydantic import AwareDatetime, BaseModel, BeforeValidator, Field
+
+from app.api.booking_validation import booking_request_key, booking_timestamp, parse_visit_identity
 
 from app.api.routes import (
     cancel_slot,
@@ -42,39 +46,56 @@ class CallResponseIn(BaseModel):
     raw_input: str | None = None
 
 
+BookingTime = Annotated[
+    AwareDatetime,
+    BeforeValidator(booking_timestamp),
+    Field(description="ISO-8601 timestamp with explicit offset; normalized to Asia/Kolkata"),
+]
+RequestKey = Annotated[
+    str,
+    BeforeValidator(booking_request_key),
+    Field(min_length=1, description="Nonblank request identity; exact characters preserved"),
+]
+VisitIdentity = Annotated[
+    int | str,
+    BeforeValidator(parse_visit_identity),
+    Field(description="Positive PostgreSQL visit ID or UUID returned by the mock scheduler"),
+]
+
+
 class ClaimSlotIn(BaseModel):
     technician_id: int
-    scheduled_at: str  # ISO 8601, Asia/Kolkata
+    scheduled_at: BookingTime
     customer_id: int
-    idempotency_key: str
+    idempotency_key: RequestKey
     hold_minutes: int | None = None
     reason: str | None = None
 
 
 class ConfirmSlotIn(BaseModel):
     technician_id: int
-    scheduled_at: str
-    idempotency_key: str
+    scheduled_at: BookingTime
+    idempotency_key: RequestKey
     customer_id: int
-    hold_visit_id: int | str
+    hold_visit_id: VisitIdentity
 
 
 class CancelSlotIn(BaseModel):
     technician_id: int
-    scheduled_at: str
-    idempotency_key: str
+    scheduled_at: BookingTime
+    idempotency_key: RequestKey
     customer_id: int
     skill_id: int | None = None
-    visit_id: int | str | None = None
+    visit_id: VisitIdentity | None = None
 
 
 class RescheduleSlotIn(BaseModel):
     technician_id: int
-    scheduled_at: AwareDatetime
-    new_scheduled_at: AwareDatetime
+    scheduled_at: BookingTime
+    new_scheduled_at: BookingTime
     customer_id: int
-    visit_id: str | int
-    idempotency_key: str = Field(min_length=1)
+    visit_id: VisitIdentity
+    idempotency_key: RequestKey
     skill_id: int | None = None
 
 

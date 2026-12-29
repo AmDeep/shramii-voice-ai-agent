@@ -16,6 +16,8 @@ from datetime import datetime, timedelta
 from typing import Optional
 from zoneinfo import ZoneInfo
 
+from app.api.booking_validation import booking_request_key, booking_timestamp, visit_identity_for_backend
+
 from app.services.booking import (
     Scheduler,
 )
@@ -78,12 +80,14 @@ def record_call_response(
 
 def claim_slot(
     technician_id: int,
-    scheduled_at: str,
+    scheduled_at: str | datetime,
     customer_id: int,
     idempotency_key: str,
     hold_minutes: Optional[int] = None,
     reason: Optional[str] = None,
 ) -> dict:
+    scheduled_at = booking_timestamp(scheduled_at)
+    idempotency_key = booking_request_key(idempotency_key)
     if _use_postgres():
         conn = _pg_conn()
         if conn is None:
@@ -100,7 +104,7 @@ def claim_slot(
     result = mem_claim_slot(
         scheduler=_mock_scheduler,
         technician_id=str(technician_id),
-        scheduled_at=datetime.fromisoformat(scheduled_at),
+        scheduled_at=scheduled_at,
         customer_id=str(customer_id),
         idempotency_key=idempotency_key,
         hold_minutes=hold_minutes,
@@ -118,26 +122,30 @@ def claim_slot(
 
 def confirm_slot(
     technician_id: int,
-    scheduled_at: str,
+    scheduled_at: str | datetime,
     idempotency_key: str,
     customer_id: Optional[int] = None,
     hold_visit_id: int | str | None = None,
 ) -> dict:
-    if _use_postgres():
+    scheduled_at = booking_timestamp(scheduled_at)
+    idempotency_key = booking_request_key(idempotency_key)
+    live = _use_postgres()
+    hold_visit_id = visit_identity_for_backend(hold_visit_id, live=live)
+    if live:
         conn = _pg_conn()
         if conn is None:
             raise ConnectionError("PostgreSQL unavailable and APP_ENV != mock")
         try:
             return confirm_slot_postgres(
                 conn, technician_id, scheduled_at, idempotency_key, customer_id,
-                int(hold_visit_id) if hold_visit_id is not None else None,
+                hold_visit_id,
             )
         finally:
             conn.close()
 
     result = _mock_scheduler.confirm_slot(
         technician_id=str(technician_id),
-        scheduled_at=datetime.fromisoformat(scheduled_at),
+        scheduled_at=scheduled_at,
         idempotency_key=idempotency_key,
         customer_id=str(customer_id) if customer_id else None,
         hold_visit_id=str(hold_visit_id) if hold_visit_id is not None else None,
@@ -154,14 +162,18 @@ def confirm_slot(
 
 def cancel_slot(
     technician_id: int,
-    scheduled_at: str,
+    scheduled_at: str | datetime,
     idempotency_key: str,
     *,
     customer_id: Optional[int] = None,
     skill_id: Optional[int] = None,
     visit_id: int | str | None = None,
 ) -> dict:
-    if _use_postgres():
+    scheduled_at = booking_timestamp(scheduled_at)
+    idempotency_key = booking_request_key(idempotency_key)
+    live = _use_postgres()
+    visit_id = visit_identity_for_backend(visit_id, live=live, optional=True)
+    if live:
         conn = _pg_conn()
         if conn is None:
             raise ConnectionError("PostgreSQL unavailable and APP_ENV != mock")
@@ -169,14 +181,14 @@ def cancel_slot(
             return cancel_slot_postgres(
                 conn, technician_id, scheduled_at, idempotency_key,
                 customer_id=customer_id, skill_id=skill_id,
-                visit_id=int(visit_id) if visit_id is not None else None,
+                visit_id=visit_id,
             )
         finally:
             conn.close()
 
     result = _mock_scheduler.cancel_slot(
         technician_id=str(technician_id),
-        scheduled_at=datetime.fromisoformat(scheduled_at),
+        scheduled_at=scheduled_at,
         idempotency_key=idempotency_key,
         customer_id=str(customer_id) if customer_id is not None else None,
         visit_id=str(visit_id) if visit_id is not None else None,
@@ -190,14 +202,19 @@ def cancel_slot(
 
 
 def reschedule_slot(
-    technician_id: int, scheduled_at: datetime, new_scheduled_at: datetime,
+    technician_id: int, scheduled_at: str | datetime, new_scheduled_at: str | datetime,
     customer_id: int, visit_id: int | str, idempotency_key: str, skill_id: int | None = None,
 ) -> dict:
-    if _use_postgres():
+    scheduled_at = booking_timestamp(scheduled_at)
+    new_scheduled_at = booking_timestamp(new_scheduled_at)
+    idempotency_key = booking_request_key(idempotency_key)
+    live = _use_postgres()
+    visit_id = visit_identity_for_backend(visit_id, live=live)
+    if live:
         with closing(get_connection()) as conn:
             return reschedule_slot_postgres(
                 conn, technician_id, scheduled_at, new_scheduled_at,
-                customer_id, int(visit_id), idempotency_key, skill_id=skill_id,
+                customer_id, visit_id, idempotency_key, skill_id=skill_id,
             )
     result = _mock_scheduler.reschedule_slot(
         str(technician_id), scheduled_at, new_scheduled_at,
