@@ -8,7 +8,7 @@ Hindi + English · LangGraph orchestration · Transactional booking · Evidence-
 
 `INTERACTIVE DEMO` &nbsp; `SYNTHETIC DATA ONLY` &nbsp; `ASIA/KOLKATA` &nbsp; `LOCAL-FIRST TESTING`
 
-[Run the demo](#interactive-reviewer-demo) · [Architecture](#architecture) · [Test evidence](#verification-and-test-results) · [Documentation](#documentation) · [Submission](#submission-deliverables)
+[Complete setup](SETUP.md) · [Run the demo](#interactive-reviewer-demo) · [Architecture](#architecture) · [Test evidence](#verification-and-test-results) · [Task submission](TASK_SUBMISSION.md) · [Documentation](#documentation)
 
 </div>
 
@@ -18,11 +18,13 @@ Shramii is an AI/ML internship assignment prototype for a home-appliance repair 
 
 The system separates **language understanding from booking authority**. LangGraph coordinates the agents; deterministic application logic and PostgreSQL transactions decide whether a booking is permitted. MongoDB holds synthetic conversation and decision evidence. The local reviewer requires no paid APIs or hosted database credentials.
 
-> **Demo video (YouTube):** pending recording/upload. The [three-minute recording script](docs/DEMO_SCRIPT.md) and [interactive walkthrough](docs/UI_DEMO_GUIDE.md) are available now. Replace this placeholder with the actual reviewer-accessible YouTube URL after verifying playback.
+> **Reviewer start here:** [step-by-step setup](SETUP.md) · [task-by-task submission, screenshots and evidence](TASK_SUBMISSION.md).
+>
+> **Demo videos (YouTube):** text workflow and voice walkthrough URLs are pending upload and reviewer-access verification. See the [recording plan and video entries](TASK_SUBMISSION.md) and [three-minute recording script](docs/DEMO_SCRIPT.md).
 
 ## Contents
 
-1. [Installation](#installation)
+1. [Installation](#installation) · [Complete setup and credentials guide](SETUP.md)
 2. [Step-by-step reviewer guide](#interactive-reviewer-demo)
 3. [What the project does](#what-the-project-does)
 4. [Technology stack](#technology-stack)
@@ -32,9 +34,11 @@ The system separates **language understanding from booking authority**. LangGrap
 8. [Optional hosted verification](#hosted-database-checks)
 9. [Project structure](#project-structure)
 10. [Documentation](#documentation)
-11. [Submission deliverables](#submission-deliverables)
+11. [Submission deliverables](#submission-deliverables) · [Task submission and screenshot evidence](TASK_SUBMISSION.md)
 
 ## Installation
+
+For detailed prerequisites, pinned packages, environment variables, official credential links, optional hosted services, testing and troubleshooting, start with [SETUP.md](SETUP.md). The quick-start below is deliberately credential-free.
 
 ### Windows setup
 
@@ -374,14 +378,16 @@ shramii-voice-ai-agent/
 | Architecture and data | [Design](docs/DESIGN.md) · [Integration design](docs/INTEGRATION.md) · [Decisions](docs/DECISIONS.md) |
 | Delivery and implementation | [Phases](docs/PHASES.md) · [Repository map](docs/REPO_MAP.md) · [Worklog](docs/WORKLOG.md) |
 | QA and safety | [Acceptance matrix](docs/ACCEPTANCE_MATRIX.md) · [Evaluation](docs/EVALS.md) · [Guardrails](docs/GUARDRAILS.md) · [Release gates](docs/GO_NO_GO.md) |
-| Reviewer and video | [UI demo guide](docs/UI_DEMO_GUIDE.md) · [Three-minute demo script](docs/DEMO_SCRIPT.md) · [Submission checklist](docs/SUBMISSION.md) |
+| Setup and configuration | [SETUP.md](SETUP.md) · downloads, pinned dependencies, optional credentials, test commands and troubleshooting |
+| Reviewer and video | [Task submission](TASK_SUBMISSION.md) · [UI demo guide](docs/UI_DEMO_GUIDE.md) · [Three-minute demo script](docs/DEMO_SCRIPT.md) · [Submission checklist](docs/SUBMISSION.md) |
 
 ## Submission deliverables
 
 | Deliverable | Status / link |
 |---|---|
-| Repository and installation | [Source repository](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent) · [Installation](#installation) |
-| Three-minute YouTube demo | **Pending actual video URL** (add the same verified link to the top of this README and the HR reply) · [Recording guide](docs/DEMO_SCRIPT.md) |
+| Repository and installation | [Source repository](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent) · [Complete setup](SETUP.md) · [Quick installation](#installation) |
+| Three-minute YouTube demo | **Pending actual text-workflow video URL and optional voice walkthrough URL** · [Video entries and evidence index](TASK_SUBMISSION.md) · [Recording guide](docs/DEMO_SCRIPT.md) |
+| Task-by-task reviewer evidence | [Task submission report with 11 screenshots](TASK_SUBMISSION.md) · manual walkthrough distinguished from the eight mandatory automated cases |
 | Successful booking trace | [Open original redacted trace](https://smith.langchain.com/public/0fa05d9a-b20f-448b-b34c-e1a51d10dc74/r) |
 | Urgent handoff trace | [Open original redacted trace](https://smith.langchain.com/public/bfb6d289-0537-4a78-844c-a3f438c9b888/r) |
 | Workflow + one-page integration design | [Integration design](docs/INTEGRATION.md) |
