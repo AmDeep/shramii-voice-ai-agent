@@ -18,6 +18,83 @@ const actions = { confirm: "1 · Confirm", cancel: "2 · Cancel", reschedule: "3
 let session = null;
 let pending = false;
 let retry = null;
+let calendarRequest = 0;
+let calendarMeta = null;
+
+function calendarControls(enabled) {
+  for (const control of document.querySelectorAll(".calendar-controls button, .calendar-controls input, .calendar-controls select")) {
+    control.disabled = !enabled;
+  }
+}
+
+function resetCalendar() {
+  calendarRequest++;
+  calendarMeta = null;
+  get("calendar-grid").replaceChildren();
+  get("calendar-status").textContent = "";
+  get("calendar-date").value = "";
+  get("calendar-view").value = "1";
+  get("calendar-tech").value = "";
+  calendarControls(false);
+}
+
+async function refreshCalendar() {
+  if (!session) return;
+  const id = session.id;
+  const request = ++calendarRequest;
+  const grid = get("calendar-grid");
+  const notice = get("calendar-status");
+  const query = new URLSearchParams({days: get("calendar-view").value});
+  const start = get("calendar-date").value;
+  const tech = get("calendar-tech").value;
+  if (start) query.set("start", start);
+  if (tech) query.set("technician", tech);
+  grid.setAttribute("aria-busy", "true");
+  grid.replaceChildren();
+  notice.textContent = "Loading schedule...";
+  try {
+    const data = await api("/demo/sessions/" + id + "/schedule?" + query);
+    if (request !== calendarRequest || session?.id !== id) return;
+    calendarMeta = data;
+    get("calendar-date").value = data.start;
+    const choices = get("calendar-tech");
+    choices.replaceChildren(new Option("All technicians", ""), ...data.technicians.map(t => new Option(t.name, t.id)));
+    choices.value = tech;
+    for (const day of data.dates) {
+      const section = el("section", "", "calendar-day");
+      section.append(el("h3", day));
+      const list = el("ul", "", "calendar-visits");
+      const rows = data.rows.filter(row => row.date === day);
+      for (const row of rows) {
+        const item = el("li", "", "calendar-visit");
+        item.dataset.status = row.status;
+        item.dataset.owned = String(row.owned);
+        item.append(el("strong", row.scheduled_at.slice(11,16) + " IST"), el("span", row.technician),
+          el("span", row.status + (row.owned ? " - Your visit" : ""), "calendar-badge"));
+        list.append(item);
+      }
+      if (rows.length) section.append(list);
+      else section.append(el("p", "No stored visits for this day."));
+      grid.append(section);
+    }
+    notice.textContent = data.rows.length + " stored visit(s). Session revision " + data.revision + ".";
+  } catch (error) {
+    if (request === calendarRequest && session?.id === id) notice.textContent = "Schedule unavailable: " + error.message + " Use Refresh to retry.";
+  } finally {
+    if (request === calendarRequest && session?.id === id) {
+      grid.setAttribute("aria-busy", "false");
+      calendarControls(!pending);
+    }
+  }
+}
+
+function shiftCalendar(delta) {
+  if (!calendarMeta) return;
+  const date = new Date(get("calendar-date").value + "T00:00:00Z");
+  date.setUTCDate(date.getUTCDate() + delta * Number(get("calendar-view").value));
+  get("calendar-date").value = date.toISOString().slice(0,10);
+  refreshCalendar();
+}
 const voice = createVoiceControls({
   field,
   onGateChange: (blocked) => { get("send").disabled = pending || !session || blocked; },
@@ -55,6 +132,7 @@ function loading(active) {
   get("reset").disabled = active;
   for (const control of controls()) control.disabled = active || !session;
   voice.busy(active || !session);
+  calendarControls(!active && !!session);
   messages.setAttribute("aria-busy", String(active));
   get("lab").setAttribute("aria-busy", String(active));
 }
@@ -148,9 +226,11 @@ async function begin(reset = false) {
       });
       session = null;
     }
+    resetCalendar();
     session = await api("/demo/sessions", { method: "POST" });
     retry = null;
     clearView();
+    await refreshCalendar();
     status("");
   } catch (error) {
     status(error.message, true);
@@ -177,6 +257,7 @@ async function send(kind, text = "") {
     retry = null;
     bubble(result.reply, false);
     renderDetails(result);
+    if (result.booking_changed) await refreshCalendar();
     if (kind === "message") {
       field.value = "";
       voice.clearDraft();
@@ -245,6 +326,21 @@ for (const button of document.querySelectorAll("[data-example]")) {
     field.focus();
   });
 }
+
+get("calendar-prev").addEventListener("click", () => shiftCalendar(-1));
+get("calendar-next").addEventListener("click", () => shiftCalendar(1));
+for (const which of ["today", "tomorrow"]) {
+  get("calendar-" + which).addEventListener("click", () => {
+    if (calendarMeta) {
+      get("calendar-date").value = calendarMeta[which];
+      refreshCalendar();
+    }
+  });
+}
+for (const id of ["calendar-date", "calendar-view", "calendar-tech"]) {
+  get(id).addEventListener("change", refreshCalendar);
+}
+get("calendar-refresh").addEventListener("click", refreshCalendar);
 
 async function init() {
   await begin();
