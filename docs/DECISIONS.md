@@ -1,6 +1,6 @@
 # docs/DECISIONS.md — Architecture decision records (ADRs)
 
-**Status:** Planned decisions awaiting implementation evidence.
+**Status:** Architecture decisions with implementation evidence in [WORKLOG.md](WORKLOG.md).
 **Owner:** Role A — Architecture / project lead.
 **Cross-links:** docs/TRD.md, docs/DESIGN.md, docs/PHASES.md, docs/GUARDRAILS.md.
 
@@ -20,9 +20,9 @@
 **Decision:** Redis may cache availability/countdown only; PostgreSQL authorizes every booking. Optional bounded hold (AVAILABLE→HELD→CONFIRMED) expires on authoritative DB time.
 **Rejected:** Redis authorizing holds (violates "Redis cannot authorize a booking"); making hold mandatory in MVP.
 
-## ADR-04: Browser speech deferred to Phase 7
+## ADR-04: Text-first workflow, optional browser speech
 
-**Decision:** Text simulation is sufficient per AUTH 7. Speech I/O only if core quality is complete and time remains.
+**Decision:** Text simulation is sufficient per AUTH 7. Optional speech controls were added to the reviewer after text flow verification. Actual device recognition and playback remain unverified.
 **Rejected:** Making speech a dependency of core tests.
 
 ## ADR-05: Synthetic data only
