@@ -1,82 +1,90 @@
-# docs/PHASES.md — Dependency-aware phased implementation plan
+# Implementation roadmap & verification checkpoints
 
-**Status:** Planned (Phase Zero complete; Phase 1 awaiting GO/NO-GO).
-**Owner:** Role A — Architecture / project lead (tracks); role owners execute.
-**Cross-links:** docs/PRD.md, docs/TRD.md, docs/DESIGN.md, docs/ACCEPTANCE_MATRIX.md, docs/EVALS.md, docs/GUARDRAILS.md, docs/WORKLOG.md.
-**Deadline:** 29 December 2026 ~18:03 IST. Today: 27 December 2026. Two working days; plan is intentionally front-loaded and scope-limited.
+> **Current snapshot** · Core workflow implemented and verified on synthetic data. Local reviewer demo: GO. Final applicant submission: remaining checklist gates must be closed; see [submission checklist](SUBMISSION.md).
 
-## Phase 0 — Documentation, roles, plan review (current)
+[Architecture](DESIGN.md) · [Product requirements](PRD.md) · [Technical requirements](TRD.md) · [Acceptance matrix](ACCEPTANCE_MATRIX.md) · [Worklog](WORKLOG.md)
 
-**Objective:** Repository specification and multi-agent development system complete; GO/NO-GO checkpoint produced.
-**Files owned:** README.md, AGENTS.md, .env.example, docs/*.md, .agents/roles/*.md, .skills/*.md, docs/GO_NO_GO.md.
-**Tests:** none (documentation only).
-**Exit criteria:** all documentation deliverables present; agent ownership matrix complete; skill definitions portable; GO/NO-GO recorded; user explicitly approves Phase 1.
-**Evidence:** this document + file tree audit.
-**Status:** Complete. Awaiting GO/NO-GO approval.
+This plan was originally opened at Phase Zero and has evolved into an implementation and evidence tracker. The statuses below describe the latest recorded checkpoints, not promises that every path has been retested against current head. The assignment deadline is 29 December 2026 at approximately 18:03 IST.
 
-## Phase 1 — Skeleton, fixtures, DB schema, deterministic scheduler tests
+## 1. Dependency-aware delivery map
 
-**Objective:** Repo structure, synthetic fixtures (10 visits, 3 technicians, 4 waitlist customers, 4 locations), PostgreSQL + MongoDB schema/migrations, deterministic scheduling unit tests (claim/confirm/cancel, double-booking prevention, waitlist ranking, hold expiry, idempotency).
-**Files owned:** Role B — `db/schema.sql`, `db/seed.py` (planned paths), `tests/unit/test_scheduler.py`; Role A — `app/workflow/state.py`; Role E — `tests/unit/test_fixtures.py`.
-**Tests:** scheduler unit tests; fixture validity (10/3/4 counts); schema load test; idempotency test; hold-expiry test.
-**Exit criteria:** scheduler tests pass deterministically; schema loads into local PostgreSQL; seed reproduces identical synthetic dataset; concurrency test skeleton present.
-**Evidence:** test output + seeded DB dump (sanitized).
-**Status:** Pending GO.
+```mermaid
+flowchart LR
+    P0["0 · Specify"]
+    P1["1 · Fixtures and scheduler"]
+    P2["2 · Agent workflow"]
+    P3["3 · Retrieval and safety"]
+    P4["4 · DB integration"]
+    P5["5 · Evidence and evals"]
+    P6["6 · Reviewer handoff"]
+    P7["7 · Optional browser voice"]
+    P0 --> P1 --> P2 --> P3 --> P4 --> P5 --> P6
+    P6 --> P7
+    classDef complete fill:#dff4e8,stroke:#26814b,color:#17412a
+    classDef partial fill:#fff1da,stroke:#b67a13,color:#624307
+    class P0,P1,P2,P3,P4,P5 complete
+    class P6,P7 partial
+```
 
-## Phase 2 — LangGraph workflow: calling / information / scheduling nodes
+Green denotes recorded implementation/verification; amber denotes remaining submission or optional device checks. Final release readiness is not implied by phase color.
 
-**Objective:** Three-node graph; conditional routing; human handoff interrupt; LangChain structured extraction (bilingual); DTMF 1/2/3 handling; invalid key / no-answer persistence.
-**Files owned:** Role C — `app/agents/calling_agent.py`, `information_agent.py`, `scheduling_agent.py`, `app/workflow/graph.py`, `app/workflow/routing.py`; Role D — extraction schemas with `app/schemas/extraction.py`.
-**Tests:** node-level unit tests; routing table coverage (confirm/cancel/reschedule/invalid/no_answer); bilingual extraction parity spot checks.
-**Exit criteria:** graph runs end-to-end in mock mode; every route reaches a terminal state; structured output validated before any DB write.
-**Evidence:** graph run log (sanitized), routing coverage matrix.
-
-## Phase 3 — RAG, guardrails, handoff, opt-out, decision persistence
-
-**Objective:** pgvector FAQ/price retrieval with abstention; burning-safety escalation; opt-out suppression; MongoDB transcript/decision documents; structured fields with provenance.
-**Files owned:** Role D — `app/services/retrieval.py`, `app/services/guardrails.py`; Role B — MongoDB collections code `db/mongo.py`; Role C — handoff wiring in graph.
-**Tests:** RAG hit vs no-hit; abstention behavior; burning-smell handoff; opt-out blocks contact; MongoDB document shape and human-handoff query.
-**Exit criteria:** no fabricated prices anywhere; every unsafe/ambiguous input routes to handoff or safe reply; MongoDB queries return expected documents.
-**Evidence:** retrieval test output, sample redacted MongoDB document.
-
-## Phase 4 — Database integration, transactions, concurrency, waitlist, hold expiration
-
-**Objective:** FastAPI thin API wired to PostgreSQL/MongoDB; atomic claim/confirm/cancel; partial unique index preventing overlapping bookings; concurrent booking test (two simultaneous requests, one winner); waitlist promotion on cancellation; hold expiry by DB time.
-**Files owned:** Role B — `db/postgres.py`, transactions, indexes; Role C — `app/api/routes.py`, `app/api/main.py`; Role E — `tests/concurrency/test_double_booking.py`.
-**Tests:** E01–E08 against real DB (mock mode for LLM); concurrency extra; waitlist promotion extra; hold expiration extra.
-**Exit criteria:** all mandatory scenarios pass with DB assertions; concurrency test deterministic; API health checks DB connectivity.
-**Evidence:** test results, SQL tomorrow-by-technician output, MongoDB sample document + handoff query output.
-
-## Phase 5 — Evaluations, real LangSmith traces, independent review, fix loops
-
-**Objective:** Run all eight required scenarios + extras; produce one genuine successful and one genuine failed LangSmith trace (authorized execution only); independent review (Role G); fix verified failures; update acceptance matrix and worklog.
-**Files owned:** Role E — `tests/e2e/`, `tests/evals/`; Role F — evidence collection; Role G — review report.
-**Tests:** E01–E08; concurrency; expired hold; repeated request; cancellation/waitlist promotion; Hindi/English parity; retrieval no-hit; DB/model failure; privacy controls.
-**Exit criteria:** every mandatory scenario has expected routing/state/DB assertion/response/trace evidence; two real LangSmith traces linked in WORKLOG; reviewer sign-off; no unverified claims.
-**Evidence:** LangSmith trace URLs (redacted), test report, review sign-off.
-
-## Phase 6 — Reproducible repo, README, demo, diagrams, queries, interview prep
-
-**Objective:** Finalize README, AGENTS.md alignment, demo script, 3-minute demo video (planned/recorded locally), workflow diagram, SQL + MongoDB queries copy-pasteable, JSONL examples, decision ADRs, worklog current.
-**Files owned:** Role F — README, docs/DEMO_SCRIPT.md, demo video, diagram; Role A — docs/DECISIONS.md final pass; all roles — worklog entries.
-**Exit criteria:** demo runs end-to-end in <3 minutes; all docs cross-linked; every requirement traced to code/test/demo/deliverable; repository reproducible from README quick-start.
-**Evidence:** demo recording (local file, not published), final file tree, traceability matrix complete.
-
-## Phase 7 — Optional (only if time and core quality allow)
-
-Browser speech I/O or Redis availability cache. Never destabilize core. Explicitly not required for scoring.
-
-## Critical path to deadline
-
-Phase 0 (done) → GO → Phase 1 (scheduler) → Phase 4 (integration/concurrency) → Phase 5 (evals + traces + review) → Phase 6 (demo + docs). Phases 2–3 run between 1 and 4. If time is short, cut: Phase 7 entirely, optional hold (keep simple confirm/cancel), demo video polish. Never cut: E01–E08, real traces, double-booking prevention, guardrails.
-
-## Estimate (not a guarantee)
-
-| Phase | Effort | Earliest finish |
+| Phase | Status | Outcome / exit evidence |
 |---|---|---|
-| 1 | 4–6 h | 27 Dec evening |
-| 2–3 | 6–8 h | 28 Dec |
-| 4 | 4–6 h | 28 Dec evening |
-| 5 | 4–6 h | 29 Dec morning |
-| 6 | 3–4 h | 29 Dec afternoon |
-| Buffer | — | before 18:03 IST, 29 Dec |
+| 0 — Documentation and agent roles | Completed | Requirements, agent ownership, guardrails, evidence standards and Phase Zero checkpoint |
+| 1 — Foundation and synthetic data | Completed | Schema, fixtures, deterministic scheduling and unit tests |
+| 2 — Graph and bilingual extraction | Implemented / verified | Three principal agent nodes, typed state, conditional edges, mock simulator |
+| 3 — Retrieval and safe outcomes | Implemented / verified | FAQ/price grounding, abstention, urgent handoff, opt-out; E01–E08 |
+| 4 — Database integration | Verified at hosted checkpoint | Disposable Neon schemas, Atlas evidence, atomic booking/rescheduling, ledger replay and concurrency |
+| 5 — Evaluation and external evidence | Core evidence verified | Recorded database checks, real redacted traces, live synthetic bilingual Gemini verifier; final sign-off remains |
+| 6 — Reviewer and submission | Demo GO; submission gate open | Reproducible local browser UI, scenario checks, guide, documentation, trace links; record final video and verify access |
+| 7 — Optional voice | Implemented / partially verified | Simulated recognition and fallback, explicit send; no physical mic/playback verification or real calling |
+
+## 2. Phase outputs and ownership
+
+| Phase | Primary implementation / deliverables | Verification |
+|---|---|---|
+| 0 | [AGENTS](../AGENTS.md), [PRD](PRD.md), [TRD](TRD.md), [guardrails](GUARDRAILS.md), [decisions](DECISIONS.md) | Documentation review; old GO/NO-GO is a historical checkpoint, not current readiness |
+| 1 | [SQL schema](../db/schema.sql), [seed](../db/seed.py), [scheduler](../app/services/booking.py), [bilingual examples](../training/bilingual.jsonl) | Fixture counts, reproducibility, deterministic scheduler tests |
+| 2 | [Agents](../app/agents/), [graph](../app/workflow/graph.py), [state](../app/workflow/state.py), [extraction](../app/schemas/extraction.py) | Confirm/cancel/reschedule/invalid/no-answer, correction, language and ambiguity handling |
+| 3 | [Retrieval](../app/services/retrieval.py), [guardrails](../app/services/guardrails.py), [MongoDB](../db/mongo.py) | Evidence-matched prices/FAQs, handoff and abstention; opt-out suppression |
+| 4 | [PostgreSQL adapter](../db/postgres.py), [API](../app/api/main.py), [concurrency tests](../tests/concurrency/) | One active competing booking, safe retries, rollback, expiry, ownership and atomic waitlist refill |
+| 5 | [Simulator](../app/ui/simulator.py), [live verifier](../app/ui/verify_live.py), [Gemini verifier](../app/ui/verify_gemini.py), [integration tests](../tests/integration/) | E01–E08, actual test logs, DB evidence, two traces, two bilingual live extraction results |
+| 6 | [Reviewer adapter](../app/ui/reviewer.py), [browser tests](../tests/browser/reviewer.mjs), [UI guide](UI_DEMO_GUIDE.md), [demo script](DEMO_SCRIPT.md), [one-page design](INTEGRATION.md) | Browser interactions at desktop/mobile sizes; explicit mock mode; no hidden model requests |
+| 7 | [Optional voice client](../app/ui/static/voice.js), reviewer input validation | Edited transcript, explicit send, denied/unsupported recognition fallback; simulated speech and test coverage |
+
+### Key development decisions
+
+- Keep booking rules and writes deterministic, independent of provider availability.
+- Implement synthetic customer ownership and request identity checks within scheduler/repository logic; no production authentication claim.
+- Preserve relative-time reference, explicit hold identity, and original booking when a reschedule fails.
+- Use pgvector over deterministic term embeddings with explicit lexical evidence checks; no generated prices.
+- Keep mock UI/simulator usable offline; live Gemini, database and tracing checks have their own gates.
+- Avoid expanding scope into telephony, payments or a separate search/database cluster for the assignment.
+
+## 3. Recorded verification milestones
+
+| Checkpoint | Recorded outcome | Boundary |
+|---|---|---|
+| Offline reviewer and optional voice | 142 passed; 10 hosted PostgreSQL tests skipped | Latest recorded full suite using explicit mock mode |
+| Mandatory scenario simulator | E01–E08 passed | No real customer messages or model calls |
+| Browser reviewer | Desktop/mobile interaction and native permission-denial fallback passed; simulated speech events covered | Physical microphone recognition and audible playback not verified |
+| Hosted PostgreSQL / concurrency | 11 passed at prior hosted checkpoint | Dedicated disposable schemas; not rerun after final offline UI/voice changes |
+| Live graph/database | Booking, handoffs, DTMF 3 replay, opt-out, pgvector evidence and Atlas reads verified | Synthetic data; separate from browser UI |
+| Bilingual Gemini | 2 qualifying final synthetic extractions matched expected fields within bounded lexical equivalence | Prior Free Tier verified; no live inference in reviewer |
+| LangSmith | Successful booking and urgent handoff trace roots plus 17 redacted spans read back; public reviewer links checked while signed out | Existing recorded trees; no new trace emitted for UI |
+| Dependencies | Three inherited package-version conflicts remain in `pip check` | No clean-environment pass or production deployment claimed |
+
+Refer to the dated [worklog](WORKLOG.md) for exact commands/results and the [acceptance matrix](ACCEPTANCE_MATRIX.md) for R/E requirement mapping.
+
+## 4. Final submission checklist
+
+1. Reproduce the local demo using the [quickstart](../README.md) and [UI guide](UI_DEMO_GUIDE.md).
+2. Record the three-minute walkthrough using the [demo script](DEMO_SCRIPT.md). Confirm the final video link plays in a signed-out session and exposes no credentials or private data.
+3. Verify the reviewer can access the repository, one-page design, required source/data files, and the existing two reviewer trace links. Keep unpublished/unverified demo links as placeholders until checked.
+4. Confirm the known inherited dependency conflicts and remaining physical speech limitations are disclosed, rather than presenting them as successful checks.
+5. Complete independent/applicant review, then send the final employer reply according to the [submission checklist](SUBMISSION.md).
+
+New features, performance tuning, production hosting, no-code deployment, and external telephony are **not** required to close the submission and should not delay mandatory evidence or the recording.
+
+
+> **Open follow-up:** successful-path opt-out suppression was verified; the persistence-failure confirmation behavior is tracked in [issue #1](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/1). No fix or retest is claimed here.
