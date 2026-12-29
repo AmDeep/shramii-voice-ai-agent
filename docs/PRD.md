@@ -140,7 +140,7 @@ Extra acceptance covers concurrent requests, expired holds, identical and change
 
 | Evidence area | Last recorded result | What it establishes |
 | --- | --- | --- |
-| Python tests | 142 passed; 10 hosted PostgreSQL tests intentionally skipped | Offline suite following optional voice changes |
+| Python tests | 276 passed locally and hosted on final published runtime | Offline stage including booking validation, schedule, quality gate and calendar; separate from hosted DB evidence |
 | Core simulator | E01–E08 all passed | Mandatory synthetic scenario behavior |
 | Hosted concurrency | 11 passed in a prior isolated Neon run | Transaction/replay/concurrency coverage before later offline UI changes |
 | Reviewer browser | Chromium desktop and mobile checks passed; 1440, 390 and 320 px checked during reviewer work | Offline interaction; simulated speech events and permission-denial fallback |
@@ -180,4 +180,4 @@ Out of scope: real telephony or unsolicited contact; production deployment and a
 Future extensions require consent and separate validation: live voice quality, production authentication and monitoring, human queue delivery/acknowledgement, data retention and deletion policy, richer service availability, and reconciliation of booking events with audit storage.
 
 
-> **Open follow-up:** successful-path opt-out suppression was verified; the persistence-failure confirmation behavior is tracked in [issue #1](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/1). No fix or retest is claimed here.
+> **29 Dec release update:** [#1 / PR #10](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/pull/10) was merged after 17 failure/success regressions and actual localhost review passed. A failed/unconfirmed opt-out blocks contact pending staff review without claiming persistence; the pending hold is process-local, not a durable database write or restart guarantee. Fresh real database audit evidence remains open under [#4](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/4).
