@@ -163,6 +163,11 @@ class Scheduler:
 
     # -- public API --------------------------------------------------------
 
+    def snapshot_slots(self) -> list[Slot]:
+        """Return a detached, consistent view of this scheduler's own slots."""
+        with self._lock:
+            return deepcopy(list(self.slots.values()))
+
     def claim_slot(
         self,
         technician_id: str,
