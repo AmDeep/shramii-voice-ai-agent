@@ -17,7 +17,7 @@
 | Bilingual examples | [Ten JSONL examples](../training/bilingual.jsonl), five per language. |
 | Workflow and integration design | [One-page integration design](INTEGRATION.md) and [architecture documentation](DESIGN.md). |
 | Live bilingual model verification | Recorded 2/2 final Gemini Flash-Lite synthetic extractions; free quota verified for that run. |
-| Final review | Clean isolated dependency check, independent release sign-off and applicant review remain open; physical microphone/actual playback not claimed verified. Open follow-ups are tracked in GitHub. |
+| Final review | Clean isolated Windows dependency check passed on 29 December (141 tracked-runtime tests, 8/8 simulator); independent release sign-off and applicant review remain open; physical microphone/actual playback not claimed verified. Open follow-ups are tracked in GitHub. |
 
 ## Before sending
 
