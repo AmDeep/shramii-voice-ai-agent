@@ -1,47 +1,28 @@
-# docs/GO_NO_GO.md — Phase Zero checkpoint: GO / NO-GO for Phase 1
+# Release gate | Shramii Voice AI Agent
 
-**Date:** 27 December 2026. **Deadline:** 29 December 2026 ~18:03 IST.
-**Status:** Awaiting explicit user approval. **Verdict: not yet given.**
+**Current decision:** GO for the recorded local mock reviewer demonstration. Final employer submission and independent release sign-off remain pending. A GO for this synthetic prototype is not a production-readiness decision.
 
-## 1. What Phase Zero produced
+[Acceptance matrix](ACCEPTANCE_MATRIX.md) · [Phases](PHASES.md) · [Submission checklist](SUBMISSION.md) · [Worklog](WORKLOG.md)
 
-- README.md, AGENTS.md, .env.example (root).
-- 14 specification docs under docs/: PRD, TRD, DESIGN, PHASES, ACCEPTANCE_MATRIX, EVALS, GUARDRAILS, INTEGRATION, DEMO_SCRIPT, DECISIONS, WORKLOG, REPO_MAP, HOOK_STRATEGY, GO_NO_GO.
-- 7 agent role instructions under `.agents/roles/` (Roles A–G).
-- 6 portable skill definitions under `.skills/`.
-- No production code, no package installs, no external accounts, no spending, no publication, no real customer data — per Phase Zero mandate.
+## Current evidence gates
 
-## 2. Audit results (self-check)
+| Gate | Status | Notes |
+|---|---|---|
+| Mandatory E01–E08 | Recorded PASS (8/8) | Same fixtures shared by CLI and reviewer panel. |
+| Offline tests | Recorded PASS | 142 passed / 10 hosted tests skipped after voice controls. |
+| Hosted scheduling | Recorded PASS (earlier separate 11 tests) | Disposable Neon schemas; not a rerun after all later UI changes. |
+| Hosted graph / retrieval / audit | Recorded PASS | Synthetic Neon and Atlas; no live calls. |
+| Real bilingual Gemini verifier | Recorded PASS (2/2 final) | Bounded English/Hindi synthetic checks, not general accuracy. |
+| Reviewer trace access | Recorded PASS | Two genuine redacted traces were read signed out. |
+| Public repository | Available | Direct reviewer access was verified; retain secret-scanned files only. |
+| Live device voice readiness | NOT VERIFIED | Simulated speech and denial fallback tested, physical input and audible playback not yet tested. |
+| Clean dependency installation | OPEN | Inherited environment has three documented conflicts; new isolated setup recommended and needs verification. |
+| Open issue follow-ups | OPEN | Including opt-out persistence failure confirmation, schedule and CI improvements. Passing E08 success fixture does not resolve persistence failure. |
+| Three-minute video | PENDING | Actual playable reviewer-accessible URL required. |
+| Applicant/independent review | PENDING | Review evidence, explain the system, and submit the package. |
 
-| Check | Result |
-|---|---|
-| All required documentation deliverables present | Yes |
-| Requirement-to-document coverage traced (R1–R26, E01–E08, extras) | Yes, in ACCEPTANCE_MATRIX.md |
-| Agent ownership matrix without overlapping file ownership | Yes, in AGENTS.md + role files |
-| Skill definitions portable, no unsupported config paths | Yes |
-| Hook strategy documented, nothing activated | Yes |
-| Phase schedule fits deadline (estimates only, with buffer) | Yes, Phases 1–6 + buffer before 29 Dec 18:03 IST |
-| GO/NO-GO explicitly separated from implementation | Yes — this file |
+## Final release procedure
 
-## 3. Approvals / unresolved choices required before Phase 1
+Follow the [submission checklist](SUBMISSION.md). Record and verify the actual demo URL, review the evidence and known limits, verify reviewer access to the links, and send the original HR reply personally. No real customer records, payment, telephony, production release or claim of generalized AI accuracy is authorized by these prototype checks.
 
-1. **Explicit GO** from the user to start Phase 1 (repository skeleton, fixtures, DB schema/migrations, deterministic scheduler tests).
-2. **Local database access:** PostgreSQL + MongoDB must be installable locally (Docker Compose or native) — no cloud accounts.
-3. **LangSmith access (optional for Phase 1, required for Phase 5):** authorized LangSmith project for one success + one failure real trace. If unavailable, Phase 5 evidence gap must be honestly recorded in WORKLOG, never faked.
-4. **LLM API key** (optional, mock mode default): needed only when running LangChain nodes against a real provider; `MOCK_MODE=true` covers offline development.
-5. **No unresolved design choices block Phase 1:** stack and data model fixed at planning level; exact package versions verified in Phase 1.
-
-## 4. Risks if Phase 1 starts
-
-| Risk | Mitigation |
-|---|---|
-| Two days is tight | Scope-limited plan; cut Phase 7 and optional hold first, never E01–E08 or traces |
-| Local DB install fails | Fall back to containerized DB; record in WORKLOG |
-| LangSmith unavailable | Mock-mode development continues; trace gap documented honestly |
-
-## 5. How to proceed
-
-- **GO:** Reply "Yes, start Phase 1" — Phase 1 begins immediately (skeleton, fixtures, schema, scheduler tests).
-- **NO-GO / changes:** Say what to adjust; this document is revised before any implementation.
-
-**Stop condition from Phase Zero mandate:** implementation does not start until this checkpoint is explicitly approved.
+The original Phase Zero approval and historical checkpoint results remain in the [worklog](WORKLOG.md). New test results must be recorded only after execution.
