@@ -1,10 +1,10 @@
-# AGENTS.md — Shramii Assignment (Phase Zero documentation)
+# AGENTS.md — Shramii Assignment (prototype development and verification)
 
 **Mandatory reading order:** AGENTS.md → docs/PRD.md → docs/TRD.md → docs/DESIGN.md → docs/PHASES.md → docs/ACCEPTANCE_MATRIX.md → docs/GUARDRAILS.md → your role file under `.agents/roles/` → current code before editing.
 
 ## Purpose
 
-This is the operator's manual for anyone (human or agent) working on this repository. It is a **documentation-phase** repository: nothing here is implemented yet. Every change must trace to a requirement ID and an owner.
+This is the operator's manual for anyone (human or agent) working on this repository. It contains an implemented assignment prototype; recorded evidence and open gates are tracked in docs/WORKLOG.md and docs/ACCEPTANCE_MATRIX.md. Every change must trace to a requirement ID and an owner.
 
 ## Project invariants (never violated)
 
