@@ -126,3 +126,16 @@ footer { padding: 15px 0; color: var(--muted); font-size: 12px; }
   .composer { padding-inline: 11px; }
   .bubble { max-width: 93%; }
 }
+
+.calendar { margin: 22px 0; padding: 20px; }
+.calendar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+.calendar-controls :is(button,input,select) { min-height: 40px; max-width: 100%; }
+.calendar-controls :focus-visible { outline: 3px solid #3169b3; outline-offset: 2px; }
+.calendar-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,140px),1fr)); gap: 10px; align-items: start; }
+.calendar-day { min-width: 0; border: 1px solid #b4c2cf; padding: 10px; border-radius: 8px; overflow-wrap: anywhere; }
+.calendar-day h3 { font-size: 1rem; margin: 0 0 8px; }
+.calendar-visits { list-style: none; padding: 0; margin: 0; }
+.calendar-visit { display: grid; gap: 4px; padding: 8px 0; border-bottom: 1px solid #b4c2cf; }
+.calendar-badge { font-weight: 600; text-transform: capitalize; }
+.calendar-visit[data-status="cancelled"] .calendar-badge { text-decoration: underline; }
+@media(max-width:600px) { .calendar-grid { grid-template-columns: 1fr; } .calendar { padding: 12px; } }

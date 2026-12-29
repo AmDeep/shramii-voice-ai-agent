@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from threading import Lock
 from time import monotonic
@@ -277,6 +277,41 @@ def create_session():
         current = _new_session()
         _sessions[current.id] = current
     return {"id": current.id, "revision": 0, "mode": "offline mock"}
+
+
+@router.get("/demo/sessions/{session_id}/schedule")
+def session_schedule(session_id: UUID, start: date | None = None, days: int = 1, technician: str | None = None):
+    """Read only the existing mock session's stored visits, not invented availability."""
+    with _session(session_id) as current:
+        today = current.scheduler.clock().astimezone(KOLKATA).date()
+        tomorrow = today + timedelta(days=1)
+        first = start or tomorrow
+        if days not in (1, 7) or abs((first - today).days) > 366:
+            raise HTTPException(422, "Choose a day or week within one year of today.")
+        if technician is not None and technician not in _TECHS:
+            raise HTTPException(422, "Unknown technician.")
+        end = first + timedelta(days=days)
+        rows = []
+        for slot in current.scheduler.snapshot_slots():
+            when = slot.scheduled_at.astimezone(KOLKATA)
+            if not first <= when.date() < end or (technician and technician != slot.technician_id):
+                continue
+            rows.append({
+                "visit_id": slot.slot_id,
+                "technician_id": slot.technician_id,
+                "technician": _TECHS[slot.technician_id]["name"],
+                "scheduled_at": when.isoformat(),
+                "date": when.date(),
+                "status": slot.status,
+                "owned": slot.customer_id == current.customer,
+            })
+        rows.sort(key=lambda row: (row["scheduled_at"], row["technician_id"], row["visit_id"]))
+        return {
+            "timezone": "Asia/Kolkata", "today": today, "tomorrow": tomorrow,
+            "start": first, "dates": [first + timedelta(days=i) for i in range(days)],
+            "revision": current.revision, "rows": rows,
+            "technicians": [{"id": key, "name": value["name"]} for key, value in _TECHS.items()],
+        }
 
 
 @router.delete("/demo/sessions/{session_id}", status_code=204)

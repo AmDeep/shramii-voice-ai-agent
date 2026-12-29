@@ -12,6 +12,14 @@ Start the offline app using the [PowerShell command](../README.md#interactive-re
 | 1:45–2:30 | Expand **Test Scenarios** and run E01–E08. Point out E03's confirmation then cancellation, E05's unchanged occupied slot, and E08's blocked follow-up contact. The case results show the input, backend outcome, expected checks, and observed booking changes. |
 | 2:30–3:00 | Open the existing [booking trace](https://smith.langchain.com/public/0fa05d9a-b20f-448b-b34c-e1a51d10dc74/r) and [urgent-handoff trace](https://smith.langchain.com/public/bfb6d289-0537-4a78-844c-a3f438c9b888/r). Finish with the [acceptance matrix](ACCEPTANCE_MATRIX.md) and [submission checklist](SUBMISSION.md). |
 
+## Calendar: verify live demo state
+
+In the same session, confirm the proposed 10:00 IST visit, then scroll to **Technician schedule**. Select **Tomorrow**, choose **Week**, and filter **Technician A**. Reschedule to 11:00 IST; the existing 10:00 row shows **Cancelled - Your visit**, and the new 11:00 row shows **Confirmed - Your visit**. Cancel the active visit and observe the stored status change. A rejected second confirmation leaves the schedule unchanged. Select **Reset Demo** to clear your visits without affecting another session. Previous/Next navigate the selected view; Today/Tomorrow use the server's IST date. An empty day is not a promise of availability.
+
+![Actual local reviewer week-view after a synthetic reschedule](evidence/calendar-week.png)
+
+This screenshot uses synthetic mock fixtures on an isolated local Windows FastAPI instance. The calendar reads only that reviewer session's scheduler, not the standalone API or hosted database. It exposes stored visit status, not customer identities or a separate booking authority.
+
 ## Other reviewer checks
 
 - To test clarification, send `My refrigerator is not cooling near Durgapur Market.` and then `Tomorrow at 10 AM.`.

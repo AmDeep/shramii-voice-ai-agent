@@ -87,6 +87,22 @@
         </div>
       </aside>
     </div>
+    <section class="panel calendar" aria-labelledby="calendar-title">
+      <h2 id="calendar-title">Technician schedule</h2>
+      <p>Stored visits in your isolated demo session, Asia/Kolkata (IST). Empty days do not guarantee availability.</p>
+      <div class="calendar-controls" aria-label="Schedule controls">
+        <button type="button" id="calendar-prev" aria-label="Previous period" disabled>Previous</button>
+        <button type="button" id="calendar-next" aria-label="Next period" disabled>Next</button>
+        <button type="button" id="calendar-today" disabled>Today</button>
+        <button type="button" id="calendar-tomorrow" disabled>Tomorrow</button>
+        <label for="calendar-date">Start date</label><input type="date" id="calendar-date" disabled>
+        <label for="calendar-view">View</label><select id="calendar-view" disabled><option value="1">Day</option><option value="7">Week</option></select>
+        <label for="calendar-tech">Technician</label><select id="calendar-tech" disabled><option value="">All technicians</option></select>
+        <button type="button" id="calendar-refresh" disabled>Refresh</button>
+      </div>
+      <p id="calendar-status" role="status" aria-live="polite"></p>
+      <div id="calendar-grid" class="calendar-grid" aria-busy="false"></div>
+    </section>
     <details class="panel disclose lab" id="lab">
       <summary>Test Scenarios <span>8 isolated workflow checks</span></summary>
       <div class="disclose-body">
