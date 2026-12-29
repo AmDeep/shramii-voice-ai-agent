@@ -1,20 +1,20 @@
 # docs/EVALS.md — Evaluation plan, fixtures, and test matrix
 
-**Status:** Planned. Not implemented.
+**Status:** Evaluation plan with implemented fixture tests; measured results remain in [WORKLOG.md](WORKLOG.md).
 **Owner:** Role E — QA / evaluation engineer (author); Role G — independent reviewer (verifies).
 **Cross-links:** docs/ACCEPTANCE_MATRIX.md, docs/GUARDRAILS.md, docs/PHASES.md, docs/TRD.md.
 **Mandatory vs extra:** E01–E08 are mandatory. X1–X8 are extras; never trade mandatory for extra.
 
 ## 1. Fixtures (synthetic only)
 
-File: `db/seed.py` (planned), `knowledge/faq.json`, `knowledge/price_list.json`, `training/bilingual.jsonl`.
+File: `db/seed.py`, `knowledge/faq.json`, `knowledge/price_list.json`, `training/bilingual.jsonl`.
 
 Synthetic dataset (fixed counts — tests assert these exact numbers):
 
 - **Locations (Paschim Bardhaman):** Durgapur, Asansol, Raniganj, Andal (4).
 - **Technicians:** 3, each with location + skills (e.g., refrigerator, washing machine, geyser).
 - **Customers:** waitlist = 4; booked-visit customers = 10 (one per visit).
-- **Visits:** 10 booked for tomorrow, Asia/Kolkata slots, statuses mixed confirmed/held.
+- **Visits:** 10 booked for tomorrow, Asia/Kolkata slots, confirmed in the seeded fixture.
 - **Waitlist:** 4 customers with location/skill eligibility.
 - **FAQ:** small synthetic FAQ (pricing bands, service areas, prep instructions) — no real prices, bands only.
 - **Price list:** price bands only, never exact invented prices.
@@ -52,13 +52,13 @@ Fixtures must be reproducible: `db/seed.py` run twice yields identical dataset (
 
 ## 3. Expected results
 
-- Every mandatory scenario: routing, state, DB assertion, response, and trace evidence match the matrix in docs/ACCEPTANCE_MATRIX.md.
+- Every mandatory scenario: routing, state, DB assertion and response match the acceptance matrix. Two authentic traces are required, not a separate trace for every fixture.
 - Deterministic scheduler tests: 100% of claimed/confirmed/cancelled transitions respect constraints (no overlapping active bookings per technician).
 - Concurrency test: repeatable with serialized isolation; winner random but count == 1.
 
 ## 4. Reproducibility
 
-- Tests run against local PostgreSQL + MongoDB in `MOCK_MODE=true`.
+- Default tests run offline in `MOCK_MODE=true`, with in-memory scheduling and mock audit storage. Hosted PostgreSQL concurrency and Neon/Atlas graph verification are separate opt-in runs with synthetic disposable schema.
 - `db/seed.py` reseeds before each test class (transaction rollback preferred).
 - Injectable clock fixed to tomorrow 05:00 Asia/Kolkata for schedule tests.
 - LangSmith traces: real project; one success (E02-like routine call) and one failure (E06 burning-smell handoff or LLM error). Mock traces are never labeled genuine.
@@ -67,7 +67,7 @@ Fixtures must be reproducible: `db/seed.py` run twice yields identical dataset (
 
 | Trace | Scenario | Expected outcome | Where linked |
 |---|---|---|---|
-| Success trace | Routine confirm call (E02 path) | Call answered, confirmed, persisted | docs/WORKLOG.md, demo |
+| Success trace | Routine successful booking (distinct from E02 no answer) | Call answered, confirmed, persisted | docs/WORKLOG.md, demo |
 | Failure trace | Burning smell (E06) or LLM error | Handoff, abstention, or error path | docs/WORKLOG.md, demo |
 
 ## 6. Failure scenarios to verify
