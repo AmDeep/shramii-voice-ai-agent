@@ -1,6 +1,6 @@
 # docs/GUARDRAILS.md — Safety, validation, and scheduling invariants
 
-**Status:** Planned. Not implemented.
+**Status:** Required guardrails; recorded verification and open failures are tracked in [ACCEPTANCE_MATRIX.md](ACCEPTANCE_MATRIX.md).
 **Owner:** Role D — Retrieval / guardrails engineer (author); Role G — independent reviewer (verifies).
 **Cross-links:** docs/TRD.md, docs/DESIGN.md, docs/EVALS.md, docs/PHASES.md.
 
@@ -22,7 +22,7 @@
 
 ## 3. RAG policy
 
-- Answers require retrieved evidence from pgvector (FAQ + price list) above a configured threshold.
+- Answers require acceptable curated evidence from JSON fixtures (offline) or pgvector with lexical/appliance checks (hosted), never free-form prices.
 - Insufficient evidence → `abstained=true`, explicit "I don't know" style reply, human-routing option. Provenance (`evidence_ids`) stored with every answered trace.
 - Price list stores bands only; no exact invented prices.
 
@@ -38,7 +38,7 @@
 
 ## 5. Opt-out and contact suppression (E08)
 
-- `customers.opt_out` flag persisted immediately; MongoDB `opt_outs` document recorded.
+- Successful opt-out updates `customers.opt_out` in the hosted PostgreSQL path; successful suppression was verified. Separate MongoDB opt-out persistence was not demonstrated. False confirmation when persistence fails is tracked in [issue #1](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/1), and must not be described as already fixed.
 - Any subsequent simulated outbound contact for that customer is suppressed; API returns "suppressed" without dialing.
 - Opt-out does not delete booking history (audit preserved).
 
@@ -46,7 +46,7 @@
 
 - Triggered for: urgent (burning/gas smell), ambiguous after one clarification, unknown cost, model failure, DB failure, explicit customer request.
 - Every handoff decision carries a concise reason stored in MongoDB `decisions`.
-- Human reviewer can accept or override; override recorded with reason.
+- The future no-code human review integration is described in [INTEGRATION.md](INTEGRATION.md); real human delivery or override workflow has not been deployed.
 
 ## 7. Privacy (synthetic-only assignment)
 
@@ -56,7 +56,7 @@
 
 ## 8. Verification checks (Role G)
 
-- [] No repair instructions for burning/gas smell in any response template.
+- [ ] No repair instructions for burning/gas smell in any response template.
 - [ ] No hardcoded exact prices; bands only.
 - [ ] Every DB write path validated by schema.
 - [ ] Partial unique index exists and tested with concurrent writes.
