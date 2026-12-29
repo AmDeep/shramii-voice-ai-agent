@@ -1,30 +1,41 @@
-# Shramii integration design
+# Integration design — one-page architecture
 
-**Scope** · Text-simulated Hindi and English repair appointments for synthetic customers in Durgapur, Asansol, Raniganj and Andal. All scheduling uses Asia/Kolkata.
+**Assignment scope:** Hindi/English simulated appliance repair appointments for synthetic customers in Durgapur, Asansol, Raniganj and Andal (Asia/Kolkata). Reviewer workflow is implemented locally; no-code and real telephony deployment are not included.
 
 ```mermaid
 flowchart LR
-    UI[Text simulator or local FastAPI] --> G[LangGraph state]
-    G --> C[Calling Agent]
-    C -->|confirm or reschedule| I[Information Agent]
-    C -->|cancel| S[Scheduling Agent]
-    C -->|invalid or no answer| X[Record outcome and end]
-    I -->|validated fields| S
-    I -->|FAQ or price question| R[pgvector bilingual evidence]
-    I -->|urgent or ambiguous| H[Human review]
-    S <-->|transaction| P[(PostgreSQL)]
-    S -->|cannot book| H
-    G --> M[(MongoDB transcripts, extractions and decisions)]
-    G -.-> L[LangSmith redacted traces]
+    UI["Text / keypad<br/>local reviewer or CLI"] --> G["LangGraph<br/>typed state"]
+    G --> C["Calling Agent"]
+    G --> I["Information Agent"]
+    C -->|"1 / 3"| I
+    C -->|"2"| S["Scheduling Agent"]
+    C -->|"invalid / no answer"| E["Record and end"]
+    I -->|"validated intent"| S
+    I -->|"FAQ / price"| R["Grounded retrieval<br/>JSON / pgvector"]
+    I -->|"missing / unsafe"| H["Clarify or handoff"]
+    I -->|"opt-out"| O["Suppress contact"]
+    S -->|"mock"| V["In-memory scheduler"]
+    S -->|"live transaction"| P[("PostgreSQL")]
+    S -->|"failure"| H
+    G -. "live evidence" .-> M[("MongoDB")]
+    G -. "opt-in trace" .-> L["LangSmith"]
 ```
 
-| Boundary | Contract and rationale |
+| Boundary | Implementation contract |
 |---|---|
-| Calling Agent | Key 1 confirms intent, 2 requests cancellation, and 3 requests rescheduling. Invalid or unanswered calls end without a booking mutation. A persisted opt-out suppresses later outbound simulation. |
-| Information Agent | Hindi and English input yields a validated appliance problem, landmark, preferred time and language. Gemini is opt-in. Safety or ambiguity can route the turn to a coordinator. FAQ and price answers require evidence IDs. |
-| Scheduling Agent | PostgreSQL owns booking state and the unique active-slot constraint. A reschedule secures the target and closes the original visit in one transaction. Cancellation or rescheduling can refill the vacated slot in that transaction. A request ledger preserves the original result for safe retries. |
-| Audit and review | MongoDB links a transcript, any validated extraction and a decision by session ID. LangSmith can capture a separately enabled trace with inputs and outputs hidden. |
+| Calling Agent | Key 1: confirm intent; 2: cancel; 3: reschedule. Invalid or unanswered calls terminate without booking mutation. Persisted opt-out suppresses later simulated outbound contact. |
+| Information Agent | Hindi/English extraction yields validated appliance issue, landmark, preferred time and language. Optional Gemini is separated from deterministic scheduling. FAQ/price responses require evidence; missing or unsafe information triggers clarification or handoff. |
+| Scheduling Agent | PostgreSQL enforces the unique active technician/timestamp. Rescheduling secures the target and closes the original visit in one transaction; failed target claim preserves the original. Eligible waitlist refill can accompany a successful cancellation or reschedule. A request ledger preserves original results across retries. |
+| Audit / review | MongoDB associates transcripts, validated extractions when present, and decisions by session ID. LangSmith tracing is explicitly enabled with inputs/outputs hidden. The mock reviewer uses its own in-memory scheduler and synthetic fixtures; it does not call Gemini. |
 
-## No-code handoff
+## No-code integration contract (proposed, not deployed)
 
-A future no-code workflow can receive the simulated turn, keep its session ID, and display the returned handoff reason to a coordinator. The coordinator queue reads MongoDB decisions filtered on `handoff: true`. Read the current schedule through `GET /schedule/tomorrow`. Use the booking API for explicit scheduling actions and pass a stable idempotency key for the intended action. The no-code workflow can route responses and display evidence IDs. Booking authority stays in PostgreSQL. This interface design was prepared for the assignment and was not deployed.
+1. Receive a simulated text/keypad turn, retain its session ID, and display the returned decision, reason and evidence IDs. An optional browser microphone yields editable text only; no audio is stored by Shramii.
+2. Route a handoff to the human coordinator, who can inspect MongoDB `decisions` filtered by `handoff: true`.
+3. Read the current schedule with `GET /schedule/tomorrow`; invoke the booking API only for an explicit scheduling action carrying an operation-specific stable idempotency key. Never write booking state directly from a no-code flow or model.
+4. Keep booking authority in PostgreSQL and review/audit evidence in MongoDB. Use synthetic data only; production identity/authentication, privacy and external calling would need separate engineering and consent.
+
+**Build and evidence:** [Architecture](DESIGN.md) · [Acceptance matrix](ACCEPTANCE_MATRIX.md) · [Test evidence](WORKLOG.md) · [Demonstration queries](DEMO_SCRIPT.md).
+
+
+> **Open follow-up:** successful-path opt-out suppression was verified; the persistence-failure confirmation behavior is tracked in [issue #1](https://github.com/Subhadip-Paul2006/shramii-voice-ai-agent/issues/1). No fix or retest is claimed here.
